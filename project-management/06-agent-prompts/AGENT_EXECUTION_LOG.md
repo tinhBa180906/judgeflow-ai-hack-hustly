@@ -41,3 +41,12 @@
 - **Verification Results:**
   - `npx tsc --noEmit`: PASS (0 errors, exit code 0).
   - `npm run build`: PASS (`dist/` built in 2.19s, gzip JS 104.29 kB, exit code 0).
+
+### AG-04 | Tasks T-04b & T-08a — Pre-Deploy Hardening, Security Scan, Live Check & Public README
+- **Date:** 2026-12-18
+- **Status:** `T-08a` `CONFIRMED` | `T-04b` `BLOCKED (MISSING_API_KEY)`
+- **Summary:**
+  - Hardened `vercel.json` (removed invalid built-in `runtime` pin, added `maxDuration: 30`, confirmed `/api/*` rewrite protection) and proved clean Node20 ESM bundling via `esbuild` for all 4 `api/*.ts` routes.
+  - Cleaned developer hint in `src/components/ErrorBanner.tsx` and ran full security scan: 0 tracked `.env*` secrets, 0 `GEMINI_API_KEY`/`VITE_GEMINI_API_KEY`/`AIza` matches in `src/`, `index.html`, `dist/`, and workspace.
+  - Wrote competition-ready `README.md` and logged full evidence in `project-management/07-test-reports/AG-04_PREDEPLOY_REPORT.md`.
+  - Ran `scripts/test-api.ts`: Validation (`400`), Payload Guard (`413`), Deterministic Math (`93.0`), and `503 MISSING_API_KEY` PASSED; live Gemini calls honestly marked `BLOCKED (MISSING_API_KEY)`.

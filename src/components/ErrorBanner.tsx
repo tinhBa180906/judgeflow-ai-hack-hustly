@@ -34,8 +34,10 @@ export function ErrorBanner({ error, onRetry, onDismiss }: ErrorBannerProps) {
             <p className="text-rose-800">{error.message}</p>
             {isMissingKey ? (
               <p className="text-xs text-rose-700">
-                Hướng dẫn khắc phục: Tạo file <code className="rounded bg-rose-100 px-1 font-mono">.env.local</code> ở thư mục gốc với dòng{' '}
-                <code className="rounded bg-rose-100 px-1 font-mono">GEMINI_API_KEY=your_key</code> rồi khởi động lại <code className="rounded bg-rose-100 px-1 font-mono">npm run dev</code> (hoặc thêm vào Vercel Environment Variables).
+                Hướng dẫn khắc phục: Cấu hình khóa Gemini API phía server trong file{' '}
+                <code className="rounded bg-rose-100 px-1 font-mono">.env.local</code> (theo mẫu{' '}
+                <code className="rounded bg-rose-100 px-1 font-mono">.env.example</code>) hoặc mục{' '}
+                <strong>Environment Variables</strong> trên Vercel rồi khởi động lại server.
               </p>
             ) : null}
           </div>

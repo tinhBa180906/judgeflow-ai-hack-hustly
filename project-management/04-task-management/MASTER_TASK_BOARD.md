@@ -10,4 +10,5 @@
 | T-03 | AG-01 | Environment audit, `/project-management` KB, clean full-stack scaffold & `/api/health` | Antigravity | `CONFIRMED` |
 | T-04 | AG-02 | Implement Gemini 2.5 Flash server endpoints, Zod schemas, demo seed & API test suite | Antigravity | `CONFIRMED` (live key `UNVERIFIED`) |
 | T-06 | AG-03 | Implement 5 MVP modules UI (BTC Setup, Compliance Gate, Judging Copilot, Feedback Card PNG export, 6-Month Vision) | Antigravity | `CONFIRMED` |
-| T-06 | AG-04 | End-to-end verification, PNG export check, Vercel deploy & pitch deck sync | Team / Antigravity | `PROPOSED` |
+| T-08a | AG-04 | Vercel compatibility hardening, security scan, public `README.md` & `AG-04_PREDEPLOY_REPORT.md` | Antigravity | `CONFIRMED` |
+| T-04b | AG-04 | Live Gemini 2.5 Flash E2E verification (requires `GEMINI_API_KEY` in `.env.local` / Vercel) | Team / Antigravity | `UNVERIFIED` (`BLOCKED: MISSING_API_KEY`) |

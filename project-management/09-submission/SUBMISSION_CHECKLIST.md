@@ -8,6 +8,8 @@
 - [x] `AG-02` (`T-04`): Gemini 2.5 Flash `/api/*` endpoints, Zod validation & synthetic demo seed built and verified (live key calls pending `.env.local` `GEMINI_API_KEY`) (`IN PROGRESS`)
 - [x] `AG-03` (`T-06`): All 5 MVP modules UI implemented, type-checked, built & Vite proxy verified (`CONFIRMED`)
 - [x] Security audit: `.env` gitignored, zero API keys in frontend bundle (`CONFIRMED`)
+- [x] `AG-04` (`T-08a`): Vercel config hardened, Node20 ESM API bundle verified, security scan CLEAN, public `README.md` complete (`CONFIRMED`)
+- [ ] `AG-04` (`T-04b`): Live Gemini 2.5 Flash E2E run (`scripts/test-api.ts`) with real `GEMINI_API_KEY` (`UNVERIFIED` — `BLOCKED: MISSING_API_KEY`)
 - [ ] Production deployment on Vercel live and tested (`UNVERIFIED`)
 
 ## Submission Deliverables
