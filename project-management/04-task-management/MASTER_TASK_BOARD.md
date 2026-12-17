@@ -1,0 +1,13 @@
+# Master Task Board — JudgeFlow AI
+
+- **Date:** 2026-12-17
+- **Deadline:** 19:00, 19/12/2026
+
+| Task ID | Track | Description | Owner | Status |
+| --- | --- | --- | --- | --- |
+| T-01 | Strategy | Define product mission, 5 MVP modules, and HACK@HUSTLY 2026 scope | Team | `CONFIRMED` |
+| T-02 | Architecture | Lock tech stack (Vite, React TS, Tailwind, Vercel `/api`, Gemini 2.5 Flash) | Team | `CONFIRMED` |
+| T-03 | AG-01 | Environment audit, `/project-management` KB, clean full-stack scaffold & `/api/health` | Antigravity | `IN PROGRESS` |
+| T-04 | AG-02 | Implement Gemini 2.5 Flash server endpoints & Zod schemas (`/api/*`) | Antigravity | `PROPOSED` |
+| T-05 | AG-03 | Implement 5 MVP modules UI (BTC Setup, Compliance Gate, Judging Copilot, Feedback Card, 6-Month Vision) | Antigravity | `PROPOSED` |
+| T-06 | AG-04 | End-to-end verification, PNG export check, Vercel deploy & pitch deck sync | Team / Antigravity | `PROPOSED` |
