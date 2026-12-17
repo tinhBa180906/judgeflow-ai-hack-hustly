@@ -1,7 +1,7 @@
 # Project Status — JudgeFlow AI
 
 - **Last Updated:** 2026-12-17
-- **Current Phase:** `AG-01` / Task `T-03` — Environment Audit, Project Knowledge Base & Clean MVP Scaffold (`IN PROGRESS`)
+- **Current Phase:** `AG-02` / Task `T-04` — Gemini 2.5 Flash Structured AI Pipeline, Mock Demo Seed & API Verification (`CONFIRMED` — code/build/validation PASS; live Gemini calls `UNVERIFIED` pending `.env.local` `GEMINI_API_KEY`)
 
 ## 1. Verified Environment (`CONFIRMED`)
 - **OS:** Windows 11
@@ -12,8 +12,8 @@
 ## 2. Milestone Status
 | Milestone | Description | Status |
 | --- | --- | --- |
-| AG-01 / T-03 | Environment audit, `/project-management` KB, Vite + TS + Tailwind + `/api/health` scaffold | `IN PROGRESS` |
-| AG-02 | Gemini 2.5 Flash API Pipeline (`/api/*` + Zod validation) | `PROPOSED` |
+| AG-01 / T-03 | Environment audit, `/project-management` KB, Vite + TS + Tailwind + `/api/health` scaffold | `CONFIRMED` |
+| AG-02 / T-04 | Gemini 2.5 Flash API Pipeline (`/api/*` + Zod validation + synthetic seed + test script) | `CONFIRMED` (live key `UNVERIFIED`) |
 | AG-03 | 5 MVP Modules UI & Interactive Flows | `PROPOSED` |
 | AG-04 | End-to-End QA, Demo Polish & Vercel Deployment | `PROPOSED` |
 

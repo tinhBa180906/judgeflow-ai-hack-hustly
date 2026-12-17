@@ -18,5 +18,5 @@
     "noUncheckedSideEffectImports": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "api", "server", "vite.config.ts"]
+  "include": ["src", "api", "server", "scripts", "vite.config.ts"]
 }
