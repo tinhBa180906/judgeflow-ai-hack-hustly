@@ -9,5 +9,5 @@
 | T-02 | Architecture | Lock tech stack (Vite, React TS, Tailwind, Vercel `/api`, Gemini 2.5 Flash) | Team | `CONFIRMED` |
 | T-03 | AG-01 | Environment audit, `/project-management` KB, clean full-stack scaffold & `/api/health` | Antigravity | `CONFIRMED` |
 | T-04 | AG-02 | Implement Gemini 2.5 Flash server endpoints, Zod schemas, demo seed & API test suite | Antigravity | `CONFIRMED` (live key `UNVERIFIED`) |
-| T-05 | AG-03 | Implement 5 MVP modules UI (BTC Setup, Compliance Gate, Judging Copilot, Feedback Card, 6-Month Vision) | Antigravity | `PROPOSED` |
+| T-06 | AG-03 | Implement 5 MVP modules UI (BTC Setup, Compliance Gate, Judging Copilot, Feedback Card PNG export, 6-Month Vision) | Antigravity | `CONFIRMED` |
 | T-06 | AG-04 | End-to-end verification, PNG export check, Vercel deploy & pitch deck sync | Team / Antigravity | `PROPOSED` |
