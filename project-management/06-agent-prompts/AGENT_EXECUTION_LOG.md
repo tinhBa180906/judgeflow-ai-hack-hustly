@@ -50,3 +50,20 @@
   - Cleaned developer hint in `src/components/ErrorBanner.tsx` and ran full security scan: 0 tracked `.env*` secrets, 0 `GEMINI_API_KEY`/`VITE_GEMINI_API_KEY`/`AIza` matches in `src/`, `index.html`, `dist/`, and workspace.
   - Wrote competition-ready `README.md` and logged full evidence in `project-management/07-test-reports/AG-04_PREDEPLOY_REPORT.md`.
   - Ran `scripts/test-api.ts`: Validation (`400`), Payload Guard (`413`), Deterministic Math (`93.0`), and `503 MISSING_API_KEY` PASSED; live Gemini calls honestly marked `BLOCKED (MISSING_API_KEY)`.
+
+### AG-04b | Task T-04b — Live Gemini 2.5 Flash E2E Verification Attempt
+- **Date:** 2026-12-18
+- **Status:** `STILL_BLOCKED (MISSING_API_KEY)`
+- **Summary:**
+  - Verified `.vercel-bundle-check/` is absent and `git status` is clean.
+  - Checked `d:\MyProject\judgeflow-ai` for `*env*`: only `.env.example` exists (`.env.local` not found in workspace root).
+  - Started `server/dev-api.ts` and verified `GET /api/health` returned `HTTP 200` with `geminiConfigured: false`.
+  - Stopped live `TC2/TC3/TC4` calls per protocol and logged `project-management/07-test-reports/AG-04b_LIVE_AI_REPORT.md`.
+
+### AG-SKILLS | Task T-00 — Setup Lean Project-Scoped Skills for JudgeFlow AI
+- **Date:** 2026-12-18
+- **Status:** `CONFIRMED`
+- **Summary:**
+  - Verified Antigravity workspace customization conventions via `agy-customizations` (`SKILL.md` + `docs/skills.md`) and confirmed zero pre-existing `.agent/` or `.agents/` folders in the workspace.
+  - Created 5 lean, project-scoped skills under `.agent/skills/`: `gemini-structured-ai`, `vercel-serverless-deploy`, `judgeflow-ui-png-qa`, `hack-hustly-security-privacy`, and `pm-evidence-gate`.
+  - Validated YAML frontmatter (`name` + `description`), line counts, and zero changes to application code (`src/`, `api/`, `server/`, `scripts/`, `vercel.json`, `package.json`).
