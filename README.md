@@ -11,7 +11,7 @@
 
 | Bước | Module | Vai trò | Chức năng cốt lõi |
 | --- | --- | --- | --- |
-| 1 | **BTC Setup** | BTC Dashboard | Tải lên PDF thể lệ (≤ 3.5 MB) / dán văn bản / 1-Click Demo → Gemini 2.5 Flash trích xuất bảng 6 tiêu chí (tổng 100%) & quy định bắt buộc; cho phép BTC chỉnh sửa trực tiếp. |
+| 1 | **BTC Setup** | BTC Dashboard | Tải lên PDF thể lệ (≤ 3.5 MB) / dán văn bản / 1-Click Demo → Gemini 3.5 Flash-Lite trích xuất bảng 6 tiêu chí (tổng 100%) & quy định bắt buộc; cho phép BTC chỉnh sửa trực tiếp. |
 | 2 | **Compliance Gate** | BTC Dashboard | Quản lý bài nộp (sẵn 3 đội mẫu synthetic + hỗ trợ thêm PDF/text tùy chỉnh), kết hợp kiểm tra metadata xác định và AI ngữ nghĩa để gắn nhãn `PASS / WARNING / FAIL` kèm lý do cụ thể. |
 | 3 | **Judging Copilot** | BTC Dashboard | Màn hình 2 cột: đọc toàn văn bài nộp (bấm câu trích dẫn để tô sáng & cuộn tới đúng vị trí) + 6 thẻ tiêu chí kèm bằng chứng nguyên văn; giám khảo tự chọn điểm 1–5, tính điểm trọng số `/100` xác định và lưu `localStorage`. |
 | 4 | **Feedback Card** | Cổng Sinh viên | Sinh Thẻ phản hồi năng lực có biểu đồ Radar SVG 6 tiêu chí, điểm xác thực `/100`, 2 điểm mạnh, 2 gợi ý cải thiện, Verified Skill Badges, xuất ảnh **PNG 2x** (`html-to-image`) và gợi ý 2 cuộc thi kế tiếp trên hustlyspace. |
@@ -23,7 +23,7 @@
 
 - **Frontend:** React 19, TypeScript (`strict: true`), Vite 6, Tailwind CSS v4, `lucide-react`, `html-to-image`, custom crisp SVG Radar Chart.
 - **Backend / Serverless:** Vercel Node Serverless Functions (`api/*.ts`), local Express dev server (`server/dev-api.ts`) với Vite `/api` proxy.
-- **AI & Validation:** `@google/genai` (`gemini-2.5-flash` chạy hoàn toàn phía server), `zod` runtime schema validation, tính điểm trọng số xác định hoàn toàn bằng TypeScript (không giao phép toán cho LLM).
+- **AI & Validation:** `@google/genai` (`gemini-3.5-flash-lite` chạy hoàn toàn phía server), `zod` runtime schema validation, tính điểm trọng số xác định hoàn toàn bằng TypeScript (không giao phép toán cho LLM).
 
 ```text
 ┌─────────────────────────────┐         /api/*          ┌──────────────────────────────────┐
@@ -35,7 +35,7 @@
                                                                          │ process.env.GEMINI_API_KEY
                                                                          ▼
                                                         ┌──────────────────────────────────┐
-                                                        │   Google Gemini 2.5 Flash API    │
+                                                        │ Google Gemini 3.5 Flash-Lite API │
                                                         │  - Multimodal PDF / Text         │
                                                         │  - Structured JSON Schema        │
                                                         └──────────────────────────────────┘

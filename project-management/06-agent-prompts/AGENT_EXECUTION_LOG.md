@@ -77,3 +77,12 @@
   - Patched `api/_lib/gemini.ts` to default to `gemini-3.5-flash-lite` (overridable via `GEMINI_MODEL`), removed legacy `thinkingConfig`, and added 2-retry backoff for transient `503 UNAVAILABLE` spikes.
   - Executed `scripts/test-api.ts` live: ALL tests PASSED (`TC2` 6 criteria = 100%, `TC3a` Team A `FAIL` with 5 issues incl. semantic private-data rule, `TC3b` Team C `PASS` with 6/6 criteria quotes & 4/7 exact verbatim matches + 3 ellipsis-shortened / 0 hallucinated, `TC4` deterministic `93.0`, 2 strengths, 2 improvements, 2 competitions). Estimated cost: ~`184.87 VND` per submission (`eval + feedback`).
   - Saved verbatim results to `project-management/07-test-reports/AG-04b_LIVE_AI_REPORT.md`.
+
+### AG-05 | Task T-08c — Radar SVG Clipping, Tab 1 Table Width, Model Copy Sync & Tab 3 Quick-Eval UX
+- **Date:** 2026-12-18
+- **Status:** `COMPLETED` (`CONFIRMED`)
+- **Summary:**
+  - Expanded `RadarChartSvg.tsx` `viewBox` to `0 0 460 320` (`cx=230`, `cy=160`, `maxRadius=90`, `labelRadiusX=106`, `labelRadiusY=112`) with smart `textAnchor` so all 6 Vietnamese labels stay >= 26px/46px inside bounds for screen and 2x PNG export.
+  - Widened Tab 1 (`BTCSetupPage.tsx`) `Tiêu chí` column (`w-[165px] min-w-[155px]`, auto-wrapping `textarea rows={2}`) and `Trọng số` (`w-[88px]`) to eliminate criterion name truncation.
+  - Synced all `"Gemini 2.5 Flash"` UI/doc copy in `src/pages/*` and `README.md` to `"Gemini 3.5 Flash-Lite"` and logged `DEC-006` in `DECISION_LOG.md`.
+  - Upgraded Tab 3 (`JudgingCopilotPage.tsx`) `!evaluation` banner to a prominent coral callout with an inline 1-click `"Chạy AI trích dẫn ngay"` button.

@@ -171,7 +171,7 @@ export function ComplianceGatePage() {
             Danh sách Đội thi &amp; Phát hiện Vi phạm Quy chế
           </h2>
           <p className="max-w-2xl text-sm text-slate-600">
-            Kết hợp kiểm tra metadata xác định (số trang A4, link prototype, ảnh chụp Câu 1, thời lượng video) với phân tích ngữ nghĩa của Gemini 2.5 Flash. AI chỉ cảnh báo kèm bằng chứng — không tự ý loại đội thi mù quáng.
+            Kết hợp kiểm tra metadata xác định (số trang A4, link prototype, ảnh chụp Câu 1, thời lượng video) với phân tích ngữ nghĩa của Gemini 3.5 Flash-Lite. AI chỉ cảnh báo kèm bằng chứng — không tự ý loại đội thi mù quáng.
           </p>
         </div>
 

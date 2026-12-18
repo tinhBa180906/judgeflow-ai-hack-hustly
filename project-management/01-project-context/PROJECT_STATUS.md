@@ -1,7 +1,7 @@
 # Project Status — JudgeFlow AI
 
 - **Last Updated:** 2026-12-18
-- **Current Phase:** `AG-04b` (`T-04b` Live Gemini E2E Verification `COMPLETED` on `gemini-3.5-flash-lite`; ready for GitHub push & Vercel production deployment)
+- **Current Phase:** `AG-05` (`T-08c` UI/PNG/Copy Polish `COMPLETED`; ready for final PNG re-check, GitHub push & Vercel production deployment)
 
 ## 1. Verified Environment (`CONFIRMED`)
 - **OS:** Windows 11

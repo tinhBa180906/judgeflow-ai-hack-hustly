@@ -147,7 +147,7 @@ export function BTCSetupPage() {
             Trích xuất Rubric &amp; Quy chế từ Thể lệ PDF
           </h2>
           <p className="max-w-2xl text-sm text-slate-600">
-            Tải lên file PDF đề bài hoặc dán thể lệ để Gemini 2.5 Flash tự động cấu trúc hóa bảng tiêu chí chấm điểm (tổng 100%) và bộ quy tắc Compliance Gate. Hoặc dùng 1-Click Demo cho HACK@HUSTLY 2026.
+            Tải lên file PDF đề bài hoặc dán thể lệ để Gemini 3.5 Flash-Lite tự động cấu trúc hóa bảng tiêu chí chấm điểm (tổng 100%) và bộ quy tắc Compliance Gate. Hoặc dùng 1-Click Demo cho HACK@HUSTLY 2026.
           </p>
         </div>
 
@@ -192,7 +192,7 @@ export function BTCSetupPage() {
             <p className="mt-1 text-xs text-slate-500">
               {selectedFile
                 ? `Dung lượng: ${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB (Giới hạn ≤ 3.5 MB)`
-                : 'Hỗ trợ PDF đa phương thức (≤ 3.5 MB) — gửi trực tiếp tới Gemini 2.5 Flash'}
+                : 'Hỗ trợ PDF đa phương thức (≤ 3.5 MB) — gửi trực tiếp tới Gemini 3.5 Flash-Lite'}
             </p>
             <div className="mt-3 flex justify-center gap-2">
               <button
@@ -250,7 +250,7 @@ export function BTCSetupPage() {
             {isExtracting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                <span>Gemini 2.5 Flash đang trích xuất Rubric...</span>
+                <span>Gemini 3.5 Flash-Lite đang trích xuất Rubric...</span>
               </>
             ) : (
               <>
@@ -313,11 +313,11 @@ export function BTCSetupPage() {
               Bảng tiêu chí chấm điểm ({rubric.criteria.length} tiêu chí — BTC có thể chỉnh sửa trực tiếp)
             </h4>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+              <table className="w-full min-w-[700px] border-collapse text-left text-xs">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
-                    <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Tiêu chí</th>
-                    <th className="w-20 border-b border-slate-200 px-3 py-2.5 font-semibold">Trọng số</th>
+                    <th className="w-[165px] min-w-[155px] border-b border-slate-200 px-3 py-2.5 font-semibold">Tiêu chí</th>
+                    <th className="w-[88px] min-w-[84px] border-b border-slate-200 px-3 py-2.5 font-semibold">Trọng số</th>
                     <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Mức 1 (Thấp)</th>
                     <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Mức 3 (Đạt)</th>
                     <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Mức 5 (Xuất sắc)</th>
@@ -326,15 +326,15 @@ export function BTCSetupPage() {
                 <tbody className="divide-y divide-slate-100">
                   {rubric.criteria.map((c) => (
                     <tr key={c.id} className="align-top hover:bg-slate-50/50">
-                      <td className="px-3 py-2.5">
-                        <input
-                          type="text"
+                      <td className="w-[165px] min-w-[155px] px-3 py-2.5">
+                        <textarea
+                          rows={2}
                           value={c.name}
                           onChange={(e) => handleCriterionUpdate(c.id, 'name', e.target.value)}
-                          className="w-full rounded border border-transparent bg-transparent font-semibold text-[#0F2942] hover:border-slate-300 focus:border-[#0F2942] focus:bg-white focus:px-1.5 focus:outline-none"
+                          className="w-full resize-none rounded border border-transparent bg-transparent leading-snug font-semibold text-[#0F2942] hover:border-slate-300 focus:border-[#0F2942] focus:bg-white focus:px-1.5 focus:py-0.5 focus:outline-none"
                         />
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="w-[88px] min-w-[84px] px-3 py-2.5">
                         <div className="flex items-center gap-1">
                           <input
                             type="number"

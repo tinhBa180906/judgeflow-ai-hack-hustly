@@ -418,17 +418,37 @@ export function JudgingCopilotPage() {
         {/* RIGHT COLUMN: 6-Criterion Evidence Copilot & Human Judge Controls */}
         <section className="space-y-4 lg:col-span-7">
           {!evaluation ? (
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900">
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-                <div>
-                  <p className="font-semibold">
-                    Bài nộp này chưa chạy AI Trích dẫn Bằng chứng.
-                  </p>
-                  <p className="mt-0.5">
-                    Bấm nút <strong>&ldquo;Chạy AI Kiểm tra &amp; Trích dẫn Bằng chứng&rdquo;</strong> ở thanh trên để Gemini 2.5 Flash trích xuất câu nguyên văn theo từng tiêu chí, hoặc giám khảo vẫn có thể chấm điểm thủ công ngay bên dưới.
-                  </p>
+            <div className="rounded-2xl border border-[#E85D3F]/30 bg-orange-50/80 p-4 text-xs text-slate-800 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E85D3F]" />
+                  <div>
+                    <p className="font-bold text-[#0F2942]">
+                      Đội {submission.teamName} chưa chạy AI trích dẫn bằng chứng — bấm để phân tích ngay
+                    </p>
+                    <p className="mt-0.5 text-slate-600">
+                      Gemini 3.5 Flash-Lite sẽ trích xuất câu nguyên văn theo 6 tiêu chí để giám khảo đối chiếu, hoặc bạn vẫn có thể chấm điểm thủ công ngay bên dưới.
+                    </p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  disabled={isEvaluating}
+                  onClick={() => void handleRunAiEvaluation()}
+                  className="jf-btn-primary inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold shadow-xs disabled:opacity-60"
+                >
+                  {isEvaluating ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>Đang phân tích...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-3.5 w-3.5" />
+                      <span>Chạy AI trích dẫn ngay</span>
+                    </>
+                  )}
+                </button>
               </div>
             </div>
           ) : null}

@@ -2,28 +2,30 @@ import type { CriterionScoreItem } from '../types/judgeflow.ts';
 
 interface RadarChartSvgProps {
   items: CriterionScoreItem[];
-  size?: number;
 }
 
 /**
- * Custom crisp SVG Radar Chart (1-5 scale) with zero external charting warnings
- * and pixel-sharp rendering for html-to-image PNG export.
+ * Custom crisp SVG Radar Chart (1-5 scale) with generous horizontal/vertical padding
+ * inside viewBox="0 0 460 320" so Vietnamese labels never clip on screen or in 2x PNG export.
  */
-export function RadarChartSvg({ items, size = 340 }: RadarChartSvgProps) {
+export function RadarChartSvg({ items }: RadarChartSvgProps) {
   if (items.length < 3) {
     return null;
   }
 
-  const cx = size / 2;
-  const cy = size / 2;
-  const maxRadius = size * 0.31;
-  const labelRadius = size * 0.425;
+  const width = 460;
+  const height = 320;
+  const cx = 230;
+  const cy = 160;
+  const maxRadius = 90;
+  const labelRadiusX = 106;
+  const labelRadiusY = 112;
   const count = items.length;
   const levels = [1, 2, 3, 4, 5];
 
-  const getPoint = (index: number, value: number, radiusScale = maxRadius) => {
+  const getPoint = (index: number, value: number, radius = maxRadius) => {
     const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
-    const r = (value / 5) * radiusScale;
+    const r = (value / 5) * radius;
     return {
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle),
@@ -35,14 +37,12 @@ export function RadarChartSvg({ items, size = 340 }: RadarChartSvgProps) {
 
   return (
     <svg
-      viewBox={`0 0 ${size} ${size}`}
-      width="100%"
-      height="100%"
-      className="mx-auto block max-w-[340px]"
+      viewBox={`0 0 ${width} ${height}`}
+      className="mx-auto block h-auto w-full max-w-[390px]"
       role="img"
       aria-label="Biểu đồ Radar 6 tiêu chí năng lực"
     >
-      {/* Concentric pentagon/hexagon grid rings (1..5) */}
+      {/* Concentric polygon grid rings (1..5) */}
       {levels.map((level) => {
         const ringPoints = items
           .map((_, idx) => {
@@ -117,19 +117,21 @@ export function RadarChartSvg({ items, size = 340 }: RadarChartSvgProps) {
         />
       ))}
 
-      {/* Axis labels */}
+      {/* Axis labels with safe >= 26px vertical and >= 46px horizontal padding */}
       {items.map((item, idx) => {
         const angle = (Math.PI * 2 * idx) / count - Math.PI / 2;
-        const lx = cx + labelRadius * Math.cos(angle);
-        const ly = cy + labelRadius * Math.sin(angle);
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const lx = cx + labelRadiusX * cos;
+        const ly = cy + labelRadiusY * sin;
 
         let textAnchor: 'middle' | 'start' | 'end' = 'middle';
-        if (Math.cos(angle) > 0.25) textAnchor = 'start';
-        else if (Math.cos(angle) < -0.25) textAnchor = 'end';
+        if (cos > 0.25) textAnchor = 'start';
+        else if (cos < -0.25) textAnchor = 'end';
 
         const displayName =
-          item.criterionName.length > 16
-            ? `${item.criterionName.slice(0, 15)}…`
+          item.criterionName.length > 18
+            ? `${item.criterionName.slice(0, 17)}…`
             : item.criterionName;
 
         return (
@@ -146,7 +148,7 @@ export function RadarChartSvg({ items, size = 340 }: RadarChartSvgProps) {
             </text>
             <text
               x={lx}
-              y={ly + 10}
+              y={ly + 11}
               textAnchor={textAnchor}
               fontSize="10"
               fontWeight="600"

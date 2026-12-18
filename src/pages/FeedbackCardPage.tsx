@@ -266,7 +266,7 @@ export function FeedbackCardPage() {
             Chưa có Verified Feedback Card cho đội {submission.teamName}
           </h3>
           <p className="mx-auto mt-1.5 max-w-lg text-sm text-slate-600">
-            Bạn có thể tạo ngay Thẻ phản hồi năng lực bằng Gemini 2.5 Flash dựa trên điểm số hiện tại của giám khảo, hoặc quay lại Bước 3 để tinh chỉnh điểm 1–5 trước.
+            Bạn có thể tạo ngay Thẻ phản hồi năng lực bằng Gemini 3.5 Flash-Lite dựa trên điểm số hiện tại của giám khảo, hoặc quay lại Bước 3 để tinh chỉnh điểm 1–5 trước.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             <button
@@ -286,7 +286,7 @@ export function FeedbackCardPage() {
               {isGenerating ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Đang gọi Gemini 2.5 Flash...</span>
+                  <span>Đang gọi Gemini 3.5 Flash-Lite...</span>
                 </>
               ) : (
                 <>
@@ -336,11 +336,11 @@ export function FeedbackCardPage() {
             {/* Card Body: Radar Chart + Summary + Badges + Strengths/Improvements */}
             <div className="grid gap-8 p-8 md:grid-cols-12">
               {/* Left: Crisp 6-Axis SVG Radar Chart */}
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-100 bg-slate-50/70 p-4 md:col-span-5">
-                <p className="mb-2 text-xs font-bold tracking-wide text-[#0F2942] uppercase">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-100 bg-slate-50/70 p-3 md:col-span-5">
+                <p className="mb-1 text-xs font-bold tracking-wide text-[#0F2942] uppercase">
                   Hồ sơ Năng lực 6 Tiêu chí
                 </p>
-                <RadarChartSvg items={card.criterionScores} size={320} />
+                <RadarChartSvg items={card.criterionScores} />
               </div>
 
               {/* Right: Summary, Badges, 2 Strengths & 2 Improvements */}
