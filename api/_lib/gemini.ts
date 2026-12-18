@@ -2,7 +2,7 @@ import { GoogleGenAI, type Part, type Schema } from '@google/genai';
 import type { z } from 'zod';
 import type { AiTelemetryMeta, ApiErrorResponse } from '../../src/types/judgeflow.ts';
 
-export const GEMINI_MODEL = 'gemini-2.5-flash';
+export const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
 
 /**
  * Transparent published Gemini 2.5 Flash pricing constants (USD per 1M tokens)
@@ -103,33 +103,52 @@ export async function generateStructuredJson<T>(
   let outputTokens = 0;
   let totalTokens = 0;
 
-  try {
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: [
-        {
-          role: 'user',
-          parts: params.parts,
-        },
-      ],
-      config: {
-        systemInstruction: params.systemInstruction,
-        temperature: params.temperature ?? 0.2,
-        responseMimeType: 'application/json',
-        responseSchema: params.responseSchema,
-        thinkingConfig: {
-          thinkingBudget: 0,
-        },
-      },
-    });
+  const maxAttempts = 3;
+  let lastError: unknown = null;
 
-    rawText = response.text;
-    const usage = response.usageMetadata;
-    promptTokens = usage?.promptTokenCount ?? 0;
-    outputTokens = (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0);
-    totalTokens = usage?.totalTokenCount ?? promptTokens + outputTokens;
-  } catch (err) {
-    throw mapUnknownError(err);
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await ai.models.generateContent({
+        model: GEMINI_MODEL,
+        contents: [
+          {
+            role: 'user',
+            parts: params.parts,
+          },
+        ],
+        config: {
+          systemInstruction: params.systemInstruction,
+          temperature: params.temperature ?? 0.2,
+          responseMimeType: 'application/json',
+          responseSchema: params.responseSchema,
+        },
+      });
+
+      rawText = response.text;
+      const usage = response.usageMetadata;
+      promptTokens = usage?.promptTokenCount ?? 0;
+      outputTokens = (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0);
+      totalTokens = usage?.totalTokenCount ?? promptTokens + outputTokens;
+      lastError = null;
+      break;
+    } catch (err) {
+      lastError = err;
+      const errMsg = err instanceof Error ? err.message.toLowerCase() : '';
+      const isTransient503 =
+        errMsg.includes('503') ||
+        errMsg.includes('unavailable') ||
+        errMsg.includes('high demand') ||
+        errMsg.includes('overloaded');
+      if (isTransient503 && attempt < maxAttempts) {
+        await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
+        continue;
+      }
+      throw mapUnknownError(err);
+    }
+  }
+
+  if (lastError) {
+    throw mapUnknownError(lastError);
   }
 
   const latencyMs = Date.now() - startedAt;

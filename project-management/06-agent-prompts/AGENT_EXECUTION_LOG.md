@@ -67,3 +67,13 @@
   - Verified Antigravity workspace customization conventions via `agy-customizations` (`SKILL.md` + `docs/skills.md`) and confirmed zero pre-existing `.agent/` or `.agents/` folders in the workspace.
   - Created 5 lean, project-scoped skills under `.agent/skills/`: `gemini-structured-ai`, `vercel-serverless-deploy`, `judgeflow-ui-png-qa`, `hack-hustly-security-privacy`, and `pm-evidence-gate`.
   - Validated YAML frontmatter (`name` + `description`), line counts, and zero changes to application code (`src/`, `api/`, `server/`, `scripts/`, `vercel.json`, `package.json`).
+
+### AG-04b-RERUN | Task T-04b — Live Gemini E2E Verification (`TC2`, `TC3`, `TC4`)
+- **Date:** 2026-12-18
+- **Status:** `COMPLETED` (`PASS`)
+- **Summary:**
+  - Verified `.env.local` (`70 bytes`, ignored by Git) and `GET /api/health` returning `geminiConfigured: true`.
+  - Discovered during live test that Google API returns `404 NOT_FOUND` for `gemini-2.5-flash` for new users (recommending `gemini-3.5-flash-lite`) and rejects `thinkingBudget: 0`.
+  - Patched `api/_lib/gemini.ts` to default to `gemini-3.5-flash-lite` (overridable via `GEMINI_MODEL`), removed legacy `thinkingConfig`, and added 2-retry backoff for transient `503 UNAVAILABLE` spikes.
+  - Executed `scripts/test-api.ts` live: ALL tests PASSED (`TC2` 6 criteria = 100%, `TC3a` Team A `FAIL` with 5 issues incl. semantic private-data rule, `TC3b` Team C `PASS` with 6/6 criteria quotes & 4/7 exact verbatim matches + 3 ellipsis-shortened / 0 hallucinated, `TC4` deterministic `93.0`, 2 strengths, 2 improvements, 2 competitions). Estimated cost: ~`184.87 VND` per submission (`eval + feedback`).
+  - Saved verbatim results to `project-management/07-test-reports/AG-04b_LIVE_AI_REPORT.md`.

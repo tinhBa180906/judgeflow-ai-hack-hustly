@@ -1,7 +1,7 @@
 # Project Status — JudgeFlow AI
 
 - **Last Updated:** 2026-12-18
-- **Current Phase:** `AG-04` (`T-08a` Vercel Hardening, Security Scan & Public README `CONFIRMED`; `T-04b` Live Gemini Verification `BLOCKED (MISSING_API_KEY)` pending `.env.local` or Vercel `GEMINI_API_KEY`)
+- **Current Phase:** `AG-04b` (`T-04b` Live Gemini E2E Verification `COMPLETED` on `gemini-3.5-flash-lite`; ready for GitHub push & Vercel production deployment)
 
 ## 1. Verified Environment (`CONFIRMED`)
 - **OS:** Windows 11
@@ -16,7 +16,7 @@
 | AG-02 / T-04 | Gemini 2.5 Flash API Pipeline (`/api/*` + Zod validation + synthetic seed + test script) | `CONFIRMED` (live key `UNVERIFIED`) |
 | AG-03 / T-06 | 5 MVP Modules UI (BTC Setup, Compliance Gate, Judging Copilot, Feedback Card PNG, 6-Month Vision) | `CONFIRMED` |
 | AG-04 / T-08a | Vercel compatibility hardening, security scan, public `README.md` & predeploy report | `CONFIRMED` |
-| AG-04 / T-04b | Live Gemini 2.5 Flash E2E verification (`scripts/test-api.ts` with real key) | `UNVERIFIED` (`BLOCKED: MISSING_API_KEY`) |
+| AG-04 / T-04b | Live Gemini E2E verification (`scripts/test-api.ts` on `gemini-3.5-flash-lite`: TC2/TC3/TC4 PASS, ~184.87 VND/submission) | `CONFIRMED` |
 
 ## 3. Open Verification Items (`UNVERIFIED`)
 - Live `GEMINI_API_KEY` configuration in `.env` (not yet set in local environment).

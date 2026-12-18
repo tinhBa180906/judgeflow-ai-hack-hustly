@@ -168,6 +168,9 @@ async function runTests(): Promise<void> {
     text: SAMPLE_BOOKLET_TEXT,
     fileName: 'HACK_HUSTLY_2026_Booklet.txt',
   });
+  if (tc2.status !== 200) {
+    console.error('[TC2 ERROR BODY]', JSON.stringify(tc2.data));
+  }
   assert(tc2.status === 200, `TC2 expected HTTP 200, got ${tc2.status}`);
   const extractedRubric = tc2.data.rubric;
   const weightSum = extractedRubric.criteria.reduce((sum, c) => sum + c.weight, 0);
@@ -188,6 +191,7 @@ async function runTests(): Promise<void> {
     rubric: OFFICIAL_HACK_HUSTLY_RUBRIC,
     submission: teamA,
   });
+  if (tc3a.status !== 200) console.error('[TC3a ERROR BODY]', JSON.stringify(tc3a.data));
   assert(tc3a.status === 200, `TC3a expected HTTP 200, got ${tc3a.status}`);
   assert(
     tc3a.data.evaluation.overallStatus === 'FAIL',
@@ -211,6 +215,7 @@ async function runTests(): Promise<void> {
     rubric: OFFICIAL_HACK_HUSTLY_RUBRIC,
     submission: teamC,
   });
+  if (tc3b.status !== 200) console.error('[TC3b ERROR BODY]', JSON.stringify(tc3b.data));
   assert(tc3b.status === 200, `TC3b expected HTTP 200, got ${tc3b.status}`);
   assert(
     tc3b.data.evaluation.overallStatus === 'PASS',
@@ -238,7 +243,33 @@ async function runTests(): Promise<void> {
       `     Quote [${sampleCriterion.evidenceQuotes[0].section}]: "${sampleCriterion.evidenceQuotes[0].quote}"`
     );
   }
-  console.log(`     Guidance: ${sampleCriterion.judgeGuidance}\n`);
+  console.log(`     Guidance: ${sampleCriterion.judgeGuidance}`);
+
+  // Quote-grounding check against Team C source text
+  const sourceLower = (teamC.contentText ?? '').toLowerCase();
+  let totalQuotes = 0;
+  let exactMatches = 0;
+  const sampleChecked: string[] = [];
+  for (const ce of tc3b.data.evaluation.criteriaEvaluations) {
+    for (const q of ce.evidenceQuotes) {
+      totalQuotes += 1;
+      const normalizedQuote = q.quote.trim().toLowerCase();
+      const isExact = normalizedQuote.length > 0 && sourceLower.includes(normalizedQuote);
+      if (isExact) exactMatches += 1;
+      if (sampleChecked.length < 3) {
+        sampleChecked.push(
+          `     - [${isExact ? 'EXACT MATCH' : 'NOT EXACT'}] (${ce.criterionName} / ${q.section}): "${q.quote}"`
+        );
+      }
+    }
+  }
+  console.log(
+    `   Team C Quote-Grounding Audit: ${exactMatches}/${totalQuotes} exact verbatim substring matches`
+  );
+  for (const line of sampleChecked) {
+    console.log(line);
+  }
+  console.log('');
 
   // Test Case 4: POST /api/generate-feedback on Team C
   const tc4 = await postJson<GenerateFeedbackResponse>('/api/generate-feedback', {
@@ -248,6 +279,7 @@ async function runTests(): Promise<void> {
     judgeScores: sampleScores,
     judgeNotes: 'Đội thi hiểu rất sâu cả vai sinh viên và BTC, lộ trình 6 tuần thực tế. Cần kiểm chứng thêm độ ổn định khi xử lý PDF nhiều hình ảnh.',
   });
+  if (tc4.status !== 200) console.error('[TC4 ERROR BODY]', JSON.stringify(tc4.data));
   assert(tc4.status === 200, `TC4 expected HTTP 200, got ${tc4.status}`);
   const card = tc4.data.feedbackCard;
   assert(card.totalScore100 === 93.0, `TC4 expected totalScore100=93.0, got ${card.totalScore100}`);
