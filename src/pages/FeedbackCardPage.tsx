@@ -112,10 +112,26 @@ export function FeedbackCardPage() {
     setError(null);
 
     try {
-      const dataUrl = await toPng(cardRef.current, {
+      const node = cardRef.current;
+      const rect = node.getBoundingClientRect();
+      const width = Math.ceil(node.scrollWidth || rect.width);
+      const height = Math.ceil(node.scrollHeight || rect.height);
+
+      const dataUrl = await toPng(node, {
         pixelRatio: 2,
         cacheBust: true,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#ffffff',
+        width,
+        height,
+        canvasWidth: width * 2,
+        canvasHeight: height * 2,
+        style: {
+          margin: '0',
+          maxWidth: 'none',
+          width: `${width}px`,
+          height: `${height}px`,
+          transform: 'none',
+        },
       });
       const slug = card.teamName
         .toLowerCase()
@@ -299,22 +315,23 @@ export function FeedbackCardPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* EXPORTABLE VERIFIED FEEDBACK CARD CONTAINER */}
-          <div
-            ref={cardRef}
-            className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md"
-          >
-            {/* Card Top Branded Header */}
-            <div className="bg-gradient-to-r from-[#0F2942] via-[#173554] to-[#1E3A5F] px-8 py-6 text-white">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold tracking-wide text-emerald-300 uppercase">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    Verified Student Feedback Card
-                  </div>
-                  <h3 className="text-2xl font-extrabold tracking-tight">
-                    {card.teamName} — {card.projectName}
-                  </h3>
+          {/* EXPORTABLE VERIFIED FEEDBACK CARD CONTAINER (outer wrapper owns mx-auto; cardRef has zero outer margin) */}
+          <div className="mx-auto max-w-4xl">
+            <div
+              ref={cardRef}
+              className="box-border w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md"
+            >
+              {/* Card Top Branded Header */}
+              <div className="bg-gradient-to-r from-[#0F2942] via-[#173554] to-[#1E3A5F] px-8 py-6 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold tracking-wide text-emerald-300 uppercase">
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      Verified Student Feedback Card
+                    </div>
+                    <h3 className="break-words text-2xl font-extrabold tracking-tight">
+                      {card.teamName} — {card.projectName}
+                    </h3>
                   <p className="text-xs text-slate-300">
                     Cuộc thi: <strong className="text-white">{card.competitionName}</strong> • Ngày phát hành:{' '}
                     {new Date(card.issuedAt).toLocaleDateString('vi-VN')}
@@ -415,6 +432,7 @@ export function FeedbackCardPage() {
               <span>
                 Human-in-the-Loop Evaluation • Mã bài nộp: <code className="font-mono">{card.submissionId}</code>
               </span>
+            </div>
             </div>
           </div>
 

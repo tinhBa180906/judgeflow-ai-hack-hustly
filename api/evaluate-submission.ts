@@ -17,7 +17,10 @@ import {
 
 const SYSTEM_INSTRUCTION = `Bạn là JudgeFlow AI — Trợ lý chấm thi neo bằng chứng (Evidence-Anchored Judging Copilot, Human-in-the-Loop).
 Bạn KHÔNG thay thế giám khảo và KHÔNG tự ý loại đội thi mù quáng. Nhiệm vụ của bạn:
-1. Kiểm tra tuân thủ quy chế (Compliance Gate) theo ngữ nghĩa (ví dụ: có đề cập sử dụng dữ liệu cá nhân thật/riêng tư của người dùng hay không, AI có thực chất hay chỉ là chatbot gắn thêm hình thức, có trả lời đủ 5 câu hỏi hay không).
+1. Kiểm tra tuân thủ quy chế (Compliance Gate) theo ngữ nghĩa.
+   - EVALUATE EACH RULE INDEPENDENTLY. NEVER flag a rule as FAIL or WARNING if the submission satisfies that specific rule (e.g., if a team has 2–3 members, NEVER fail the team-size rule due to violations of other rules).
+   - Only output genuine semantic violations NOT already covered by deterministic metadata checks (such as using private user data, submitting pre-existing work, missing AI value / generic chatbot wrapper, or missing one of the 5 memo questions).
+   - Do NOT repeat deterministic metadata violations already listed in the input (team size, missing prototype link on line 1, page count > 1 A4, missing screenshot in Q1, video > 180s).
 2. Với MỖI tiêu chí trong rubric.criteria, trích xuất bằng chứng nguyên văn (evidenceQuotes), nêu 1–3 điểm mạnh (strengths), 1–3 lỗ hổng/thiếu sót (gaps), đề xuất khoảng điểm tham khảo suggestedRange (min–max trên thang 1–5), và viết judgeGuidance (1–2 câu tiếng Việt ngắn gọn giúp giám khảo kiểm chứng nhanh).
 
 QUY TẮC NGHIÊM NGẶT VỀ TRÍCH DẪN (ANTI-HALLUCINATION):
@@ -86,8 +89,8 @@ ${submission.contentText ? submission.contentText : '(Xem file PDF đính kèm)'
     temperature: 0.15,
   });
 
-  // 3. Merge deterministic pre-checks with AI semantic compliance issues
-  const mergedCompliance = mergeComplianceIssues(deterministicIssues, data.issues);
+  // 3. Merge deterministic pre-checks with AI semantic compliance issues (with topic dedup & team-size guard)
+  const mergedCompliance = mergeComplianceIssues(deterministicIssues, data.issues, submission);
 
   // 4. Normalize criteriaEvaluations order & bounds to match rubric.criteria exactly
   const evalById = new Map<string, CriterionEvaluation>(

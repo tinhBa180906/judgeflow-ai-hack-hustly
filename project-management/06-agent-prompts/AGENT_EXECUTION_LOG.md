@@ -95,3 +95,11 @@
   - Converted all relative imports in `api/` to explicit `.js` extensions, extracted self-contained `api/_lib/catalog.ts`, added `api/_lib/http.ts` (`parseJsonRequestBody` supporting object/string/Buffer/stream + `sendApiError` top-level `try/catch` guard).
   - Moved Tab 1 (`BTCSetupPage.tsx`) 6-criterion rubric table into a full-width section below the top row so `Mức 5 (Xuất sắc)` never clips on the right edge.
   - Updated `README.md` with live URL `https://judgeflow-ai-hack-hustly.vercel.app`.
+
+### AG-07 | Task T-08e — Fix Exported PNG Right-Edge Clipping & Compliance Gate Deduplication/Guard
+- **Date:** 2026-12-18
+- **Status:** `COMPLETED` (`CONFIRMED`)
+- **Summary:**
+  - Moved `mx-auto max-w-4xl` to an outer wrapper in `src/pages/FeedbackCardPage.tsx` so `cardRef` has zero outer margin, added `break-words` to the header title, and passed explicit `width`, `height`, `canvasWidth`, `canvasHeight`, and `style: { margin: '0', maxWidth: 'none', ... }` to `toPng()` (`html-to-image`) to eliminate right-edge PNG clipping.
+  - Tightened `SYSTEM_INSTRUCTION` in `api/evaluate-submission.ts` to evaluate each rule independently and skip deterministic metadata duplicates.
+  - Upgraded `mergeComplianceIssues()` in `api/_lib/schemas.ts` with topic-based deduplication across arbitrary AI-extracted rubric IDs plus a strict safety guard preventing false-positive team-size violations when `2 <= memberCount <= 3`.

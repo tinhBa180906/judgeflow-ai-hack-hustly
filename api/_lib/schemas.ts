@@ -444,26 +444,108 @@ export function runDeterministicComplianceChecks(submission: Submission): Compli
   return issues;
 }
 
+type DeterministicTopic =
+  | 'team-size'
+  | 'prototype-link'
+  | 'page-count'
+  | 'screenshot-q1'
+  | 'video-duration';
+
+function detectDeterministicTopics(issue: ComplianceIssue): DeterministicTopic[] {
+  const haystack = `${issue.ruleId} ${issue.ruleTitle} ${issue.reason}`.toLowerCase();
+  const topics: DeterministicTopic[] = [];
+
+  if (
+    issue.ruleId === 'rule-team-size' ||
+    haystack.includes('số lượng thành viên') ||
+    haystack.includes('quy mô đội') ||
+    haystack.includes('membercount') ||
+    haystack.includes('team size') ||
+    /\b2[\s–-]3\s*(thành viên|người|members?)\b/.test(haystack)
+  ) {
+    topics.push('team-size');
+  }
+
+  if (
+    issue.ruleId === 'rule-prototype-line-1' ||
+    haystack.includes('link prototype') ||
+    haystack.includes('dòng 1') ||
+    haystack.includes('dòng đầu tiên') ||
+    haystack.includes('prototypeurl')
+  ) {
+    topics.push('prototype-link');
+  }
+
+  if (
+    haystack.includes('trang a4') ||
+    haystack.includes('quá 1 trang') ||
+    haystack.includes('pagecount') ||
+    haystack.includes('số trang')
+  ) {
+    topics.push('page-count');
+  }
+
+  if (
+    haystack.includes('ảnh chụp') ||
+    haystack.includes('screenshot') ||
+    haystack.includes('hasscreenshotinq1')
+  ) {
+    topics.push('screenshot-q1');
+  }
+
+  if (
+    issue.ruleId === 'rule-demo-video-3min' ||
+    haystack.includes('video demo') ||
+    haystack.includes('thời lượng video') ||
+    haystack.includes('180 giây') ||
+    haystack.includes('3 phút') ||
+    haystack.includes('videoduration')
+  ) {
+    topics.push('video-duration');
+  }
+
+  return topics;
+}
+
 /**
- * Merges deterministic pre-check issues with AI-detected semantic issues and computes overall status.
+ * Merges deterministic pre-check issues with AI-detected semantic issues,
+ * eliminating false-positive team-size violations and topic duplicates across
+ * both preloaded and AI-extracted rubrics.
  */
 export function mergeComplianceIssues(
   deterministicIssues: ComplianceIssue[],
-  aiIssues: ComplianceIssue[]
+  aiIssues: ComplianceIssue[],
+  submission?: Submission
 ): { overallStatus: ComplianceStatus; issues: ComplianceIssue[] } {
   const merged: ComplianceIssue[] = [...deterministicIssues];
   const seenKeys = new Set(
     deterministicIssues.map((i) => `${i.ruleId}::${i.reason.toLowerCase().slice(0, 40)}`)
   );
+  const coveredTopics = new Set<DeterministicTopic>();
+  for (const d of deterministicIssues) {
+    for (const topic of detectDeterministicTopics(d)) {
+      coveredTopics.add(topic);
+    }
+  }
+
+  const teamSizeValid =
+    submission !== undefined && submission.memberCount >= 2 && submission.memberCount <= 3;
 
   for (const aiIssue of aiIssues) {
-    // Avoid duplicating exact rule already caught deterministically unless it's a distinct semantic violation
-    const key = `${aiIssue.ruleId}::${aiIssue.reason.toLowerCase().slice(0, 40)}`;
-    const sameRuleAlreadyFailed =
-      aiIssue.ruleId !== 'rule-memo-1-page' &&
-      deterministicIssues.some((d) => d.ruleId === aiIssue.ruleId && d.severity === aiIssue.severity);
+    const topics = detectDeterministicTopics(aiIssue);
 
-    if (!seenKeys.has(key) && !sameRuleAlreadyFailed) {
+    // Safety guard: never allow a false-positive team-size violation when 2 <= memberCount <= 3
+    if (teamSizeValid && topics.includes('team-size')) {
+      continue;
+    }
+
+    // Drop AI issues that duplicate any deterministic metadata violation topic
+    if (topics.length > 0 && topics.every((t) => coveredTopics.has(t))) {
+      continue;
+    }
+
+    const key = `${aiIssue.ruleId}::${aiIssue.reason.toLowerCase().slice(0, 40)}`;
+    if (!seenKeys.has(key)) {
       seenKeys.add(key);
       merged.push(aiIssue);
     }
