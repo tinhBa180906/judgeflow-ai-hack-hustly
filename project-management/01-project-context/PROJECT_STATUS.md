@@ -1,7 +1,7 @@
 # Project Status — JudgeFlow AI
 
 - **Last Updated:** 2026-12-18
-- **Current Phase:** `AG-08` (`T-08f` Native `hustlyspace.com` Obsidian Dark Craft UI Overhaul `COMPLETED`; ready for final `git push`, Vercel redeploy, PNG visual check & Code Freeze)
+- **Current Phase:** `AG-09` (`T-08g` Tab 1 `Bắt buộc`/`Cảnh báo` rule badges + Tab 4 `1-Click Publish to Projects & Profile` & Modal Preview `COMPLETED`; ready for final `git push` & Code Freeze)
 
 ## 1. Verified Environment (`CONFIRMED`)
 - **OS:** Windows 11

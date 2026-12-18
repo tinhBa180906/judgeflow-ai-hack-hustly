@@ -112,3 +112,10 @@
   - Applied hustlyspace button hierarchy: crisp pure-white primary CTAs (`.jf-btn-white`) and luminous violet-indigo AI CTAs (`.jf-btn-ai`), restrained semantic badges (`#34D399` emerald, `#A78BFA` violet, `#FB7185` rose, `#FBBF24` amber).
   - Redesigned `RadarChartSvg.tsx` (violet-emerald gradient fill + luminous `#34D399` dots, preserving `AG-05` `viewBox="0 0 460 320"`) and `FeedbackCardPage.tsx` (museum-grade `#0D0F14` collectible card preserving `AG-07` `toPng()` explicit sizing lock with `#0D0F14` background & zero inner `backdrop-blur`), plus `AG-06` full-width Tab 1 table.
   - Verified zero modifications to `api/*`, `server/*`, `src/context/*`, `src/services/*`, `src/data/*`, `src/types/*`.
+
+### AG-09 | Task T-08g — Tab 1 Rule Severity Label & Tab 4 1-Click Publish to Projects Modal
+- **Date:** 2026-12-18
+- **Status:** `COMPLETED` (`CONFIRMED`)
+- **Summary:**
+  - Updated Tab 1 (`src/pages/BTCSetupPage.tsx`) Mandatory Rules badge display from raw `FAIL`/`WARNING` to clear Vietnamese labels `Bắt buộc`/`Cảnh báo` without changing underlying data values or Tab 2 evaluation badges.
+  - Added Tab 4 (`src/pages/FeedbackCardPage.tsx`) `1-Click Publish to Projects & Profile` card outside `cardRef` (preserving 100% of PNG export lock) with `localStorage`-persisted Privacy (`hideDetailedScore`, default ON) & Open Roles (`openRoles`, default OFF) toggles and an interactive `hustlyspace Projects` dark preview modal (`Verified by Organizer`, `Passed Compliance Gate`, privacy-aware score badge, `Follow`/`Apply` controls).

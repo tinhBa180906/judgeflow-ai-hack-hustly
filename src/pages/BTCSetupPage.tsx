@@ -326,13 +326,13 @@ export function BTCSetupPage() {
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-semibold text-zinc-100">{rule.title}</span>
                     <span
-                      className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                      className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
                         rule.severity === 'FAIL'
                           ? 'border-rose-500/25 bg-rose-500/[0.10] text-rose-300'
                           : 'border-amber-500/25 bg-amber-500/[0.10] text-amber-300'
                       }`}
                     >
-                      {rule.severity}
+                      {rule.severity === 'FAIL' ? 'Bắt buộc' : 'Cảnh báo'}
                     </span>
                   </div>
                   <p className="mt-1 leading-relaxed text-zinc-400">{rule.description}</p>
