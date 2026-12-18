@@ -120,7 +120,7 @@ export function FeedbackCardPage() {
       const dataUrl = await toPng(node, {
         pixelRatio: 2,
         cacheBust: true,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#0D0F14',
         width,
         height,
         canvasWidth: width * 2,
@@ -141,7 +141,7 @@ export function FeedbackCardPage() {
       link.download = `judgeflow-verified-card-${slug || 'team'}.png`;
       link.href = dataUrl;
       link.click();
-      setExportNotice('Đã xuất thành công ảnh PNG sắc nét (2x pixelRatio) sẵn sàng chia sẻ lên LinkedIn/Facebook.');
+      setExportNotice('Đã xuất thành công ảnh PNG Obsidian 2x sắc nét, sẵn sàng chia sẻ lên LinkedIn/Facebook.');
     } catch (err) {
       setError({
         code: 'PNG_EXPORT_ERROR',
@@ -158,17 +158,17 @@ export function FeedbackCardPage() {
   return (
     <div className="space-y-6">
       {/* Student Portal Perspective Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-indigo-100 bg-gradient-to-r from-[#0F2942] to-[#1E3A5F] p-6 text-white shadow-sm">
+      <div className="jf-card flex flex-wrap items-start justify-between gap-4 rounded-2xl p-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-orange-200">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/[0.10] px-3 py-1 text-[11px] font-medium tracking-wide text-violet-300">
             <GraduationCap className="h-3.5 w-3.5" />
             Bước 4 • Cổng Sinh viên (Student Verified Feedback Card)
           </div>
-          <h2 className="text-2xl font-bold">
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-50">
             Thẻ Phản hồi Năng lực Xác thực &amp; Gợi ý Cuộc thi Kế tiếp
           </h2>
-          <p className="max-w-2xl text-sm text-slate-200">
-            Biến điểm chấm và nhận xét của giám khảo thành tài sản năng lực có thể tải ảnh PNG chia sẻ lên LinkedIn/CV, giúp 100% đội thi nhận được giá trị ngay cả khi chưa đạt giải cao nhất.
+          <p className="max-w-2xl text-sm text-zinc-400">
+            Biến điểm chấm và nhận xét của giám khảo thành tài sản năng lực xác thực có thể tải ảnh PNG chia sẻ lên LinkedIn/CV, giúp 100% đội thi nhận giá trị ngay cả khi chưa đạt giải cao nhất.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export function FeedbackCardPage() {
           <button
             type="button"
             onClick={() => setActiveTab('judging-copilot')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-white/20"
+            className="jf-btn-ghost inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-medium"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Quay lại Judging Copilot
@@ -184,7 +184,7 @@ export function FeedbackCardPage() {
           <button
             type="button"
             onClick={() => setActiveTab('six-month-vision')}
-            className="jf-btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-semibold shadow-xs"
+            className="jf-btn-white inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs"
           >
             <span>Xem Tầm nhìn 6 tháng</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -193,9 +193,9 @@ export function FeedbackCardPage() {
       </div>
 
       {/* Team Selector Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+      <div className="jf-card flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-slate-500">Chọn đội thi:</span>
+          <span className="text-xs font-medium text-zinc-400">Chọn đội thi:</span>
           {submissions.map((item) => {
             const active = item.id === submission.id;
             const hasCard = Boolean(feedbackCardsBySubmissionId[item.id]);
@@ -208,14 +208,18 @@ export function FeedbackCardPage() {
                   setError(null);
                   setExportNotice(null);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                   active
-                    ? 'border-[#0F2942] bg-[#0F2942] text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                    ? 'bg-white font-semibold text-zinc-950'
+                    : 'border border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:border-white/[0.16] hover:bg-white/[0.06]'
                 }`}
               >
                 <span>{item.teamName}</span>
-                {hasCard ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> : null}
+                {hasCard ? (
+                  <CheckCircle2
+                    className={`h-3.5 w-3.5 ${active ? 'text-emerald-600' : 'text-emerald-400'}`}
+                  />
+                ) : null}
               </button>
             );
           })}
@@ -227,12 +231,12 @@ export function FeedbackCardPage() {
               type="button"
               disabled={isGenerating}
               onClick={() => void handleGenerateFromHere()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+              className="jf-btn-ai inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs disabled:opacity-60"
             >
               {isGenerating ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Sparkles className="h-3.5 w-3.5 text-[#E85D3F]" />
+                <Sparkles className="h-3.5 w-3.5 text-violet-300" />
               )}
               Tạo lại bằng AI
             </button>
@@ -240,7 +244,7 @@ export function FeedbackCardPage() {
               type="button"
               disabled={isExporting}
               onClick={() => void handleExportPng()}
-              className="jf-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold shadow-xs disabled:opacity-60"
+              className="jf-btn-white inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs disabled:opacity-60"
             >
               {isExporting ? (
                 <>
@@ -269,26 +273,28 @@ export function FeedbackCardPage() {
       ) : null}
 
       {exportNotice ? (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-800">
+        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.09] px-4 py-2.5 text-xs font-medium text-emerald-300">
           {exportNotice}
         </div>
       ) : null}
 
       {/* Empty State -> 1-Click Generate right here */}
       {!card ? (
-        <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-xs">
-          <Award className="mx-auto h-12 w-12 text-[#E85D3F]" />
-          <h3 className="mt-3 text-lg font-bold text-[#0F2942]">
+        <div className="jf-card rounded-2xl p-10 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-violet-400/30 bg-violet-500/15">
+            <Award className="h-6 w-6 text-violet-300" />
+          </div>
+          <h3 className="mt-4 text-lg font-semibold text-zinc-50">
             Chưa có Verified Feedback Card cho đội {submission.teamName}
           </h3>
-          <p className="mx-auto mt-1.5 max-w-lg text-sm text-slate-600">
+          <p className="mx-auto mt-1.5 max-w-lg text-sm text-zinc-400">
             Bạn có thể tạo ngay Thẻ phản hồi năng lực bằng Gemini 3.5 Flash-Lite dựa trên điểm số hiện tại của giám khảo, hoặc quay lại Bước 3 để tinh chỉnh điểm 1–5 trước.
           </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => setActiveTab('judging-copilot')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0F2942] hover:bg-slate-50"
+              className="jf-btn-ghost inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-medium"
             >
               <ArrowLeft className="h-4 w-4" />
               Chấm điểm ở Bước 3
@@ -297,7 +303,7 @@ export function FeedbackCardPage() {
               type="button"
               disabled={isGenerating}
               onClick={() => void handleGenerateFromHere()}
-              className="jf-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold shadow-xs disabled:opacity-60"
+              className="jf-btn-ai inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm disabled:opacity-60"
             >
               {isGenerating ? (
                 <>
@@ -315,136 +321,149 @@ export function FeedbackCardPage() {
         </div>
       ) : (
         <div className="space-y-6">
-          {/* EXPORTABLE VERIFIED FEEDBACK CARD CONTAINER (outer wrapper owns mx-auto; cardRef has zero outer margin) */}
+          {/* EXPORTABLE OBSIDIAN COLLECTIBLE CARD (outer wrapper owns mx-auto; cardRef has zero outer margin & zero backdrop-blur) */}
           <div className="mx-auto max-w-4xl">
             <div
               ref={cardRef}
-              className="box-border w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md"
+              className="box-border w-full overflow-hidden rounded-3xl border border-white/[0.12] bg-[#0D0F14] text-zinc-100 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
             >
-              {/* Card Top Branded Header */}
-              <div className="bg-gradient-to-r from-[#0F2942] via-[#173554] to-[#1E3A5F] px-8 py-6 text-white">
+              {/* Card Top Branded Obsidian Header (pure CSS gradient, no backdrop-blur for 100% PNG fidelity) */}
+              <div
+                className="border-b border-white/[0.08] px-8 py-6"
+                style={{
+                  background:
+                    'radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.24), transparent 52%), radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.16), transparent 48%), linear-gradient(135deg, #0B0D13 0%, #121520 100%)',
+                }}
+              >
                 <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-bold tracking-wide text-emerald-300 uppercase">
-                      <ShieldCheck className="h-3.5 w-3.5" />
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
+                      <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                       Verified Student Feedback Card
                     </div>
-                    <h3 className="break-words text-2xl font-extrabold tracking-tight">
+                    <h3 className="break-words text-2xl font-bold tracking-tight text-white">
                       {card.teamName} — {card.projectName}
                     </h3>
-                  <p className="text-xs text-slate-300">
-                    Cuộc thi: <strong className="text-white">{card.competitionName}</strong> • Ngày phát hành:{' '}
-                    {new Date(card.issuedAt).toLocaleDateString('vi-VN')}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/20 bg-white/10 px-5 py-3 text-center backdrop-blur-xs">
-                  <p className="text-[11px] font-semibold tracking-wider text-orange-200 uppercase">
-                    Điểm Xác thực
-                  </p>
-                  <p className="mt-0.5 text-3xl font-black text-white">
-                    {card.totalScore100.toFixed(1)}
-                    <span className="text-sm font-semibold text-slate-300">/100</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card Body: Radar Chart + Summary + Badges + Strengths/Improvements */}
-            <div className="grid gap-8 p-8 md:grid-cols-12">
-              {/* Left: Crisp 6-Axis SVG Radar Chart */}
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-100 bg-slate-50/70 p-3 md:col-span-5">
-                <p className="mb-1 text-xs font-bold tracking-wide text-[#0F2942] uppercase">
-                  Hồ sơ Năng lực 6 Tiêu chí
-                </p>
-                <RadarChartSvg items={card.criterionScores} />
-              </div>
-
-              {/* Right: Summary, Badges, 2 Strengths & 2 Improvements */}
-              <div className="space-y-5 md:col-span-7">
-                <div>
-                  <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">
-                    Tổng kết từ Hội đồng Giám khảo
-                  </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-800">
-                    {card.overallSummary}
-                  </p>
-                </div>
-
-                {/* Verified Skill Badges */}
-                <div>
-                  <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">
-                    Verified Skill Badges
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {card.verifiedBadges.map((badge, idx) => (
-                      <span
-                        key={idx}
-                        className="inline-flex items-center gap-1 rounded-full border border-[#0F2942]/15 bg-[#0F2942]/[0.06] px-3 py-1 text-xs font-bold text-[#0F2942]"
-                      >
-                        <Award className="h-3.5 w-3.5 text-[#E85D3F]" />
-                        {badge}
+                    <p className="text-xs text-zinc-400">
+                      Cuộc thi: <strong className="text-zinc-100">{card.competitionName}</strong> • Ngày phát hành:{' '}
+                      <span className="font-mono text-zinc-300">
+                        {new Date(card.issuedAt).toLocaleDateString('vi-VN')}
                       </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Exactly 2 Top Strengths & 2 Actionable Improvements */}
-                <div className="grid gap-3.5 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                      <TrendingUp className="h-4 w-4" />
-                      <span>2 Điểm mạnh nổi bật</span>
-                    </div>
-                    <ul className="mt-2 space-y-2 text-xs leading-relaxed text-emerald-950">
-                      {card.topStrengths.map((str, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5">
-                          <span className="mt-0.5 font-bold text-emerald-700">{idx + 1}.</span>
-                          <span>{str}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    </p>
                   </div>
 
-                  <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-4">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#C2410C]">
-                      <Lightbulb className="h-4 w-4" />
-                      <span>2 Gợi ý cải thiện thực tế</span>
-                    </div>
-                    <ul className="mt-2 space-y-2 text-xs leading-relaxed text-slate-800">
-                      {card.actionableImprovements.map((imp, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5">
-                          <span className="mt-0.5 font-bold text-[#E85D3F]">{idx + 1}.</span>
-                          <span>{imp}</span>
-                        </li>
-                      ))}
-                    </ul>
+                  <div className="rounded-2xl border border-violet-400/30 bg-[#141724] px-5 py-3 text-center">
+                    <p className="text-[10px] font-semibold tracking-[0.14em] text-violet-300 uppercase">
+                      Điểm Xác thực
+                    </p>
+                    <p className="mt-0.5 font-mono text-3xl font-bold tabular-nums text-white">
+                      {card.totalScore100.toFixed(1)}
+                      <span className="text-sm font-medium text-zinc-400">/100</span>
+                    </p>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Card Branding Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50 px-8 py-3.5 text-xs text-slate-500">
-              <span className="font-bold text-[#0F2942]">
-                Verified by JudgeFlow AI × hustlyspace
-              </span>
-              <span>
-                Human-in-the-Loop Evaluation • Mã bài nộp: <code className="font-mono">{card.submissionId}</code>
-              </span>
-            </div>
+              {/* Card Body: Luminous Radar SVG + Summary + Badges + Strengths/Improvements */}
+              <div className="grid gap-8 p-8 md:grid-cols-12">
+                {/* Left: Crisp 6-Axis Dark Luminous SVG Radar Chart */}
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-[#12141C] p-3 md:col-span-5">
+                  <p className="mb-1 text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
+                    Hồ sơ Năng lực 6 Tiêu chí
+                  </p>
+                  <RadarChartSvg items={card.criterionScores} />
+                </div>
+
+                {/* Right: Summary, Badges, 2 Strengths & 2 Improvements */}
+                <div className="space-y-5 md:col-span-7">
+                  <div>
+                    <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
+                      Tổng kết từ Hội đồng Giám khảo
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-200">
+                      {card.overallSummary}
+                    </p>
+                  </div>
+
+                  {/* Verified Skill Badges */}
+                  <div>
+                    <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
+                      Verified Skill Badges
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {card.verifiedBadges.map((badge, idx) => (
+                        <span
+                          key={idx}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/[0.12] px-3 py-1 text-xs font-medium text-violet-200"
+                        >
+                          <Award className="h-3.5 w-3.5 text-emerald-400" />
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Exactly 2 Top Strengths & 2 Actionable Improvements */}
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                        <TrendingUp className="h-4 w-4 text-emerald-400" />
+                        <span>2 Điểm mạnh nổi bật</span>
+                      </div>
+                      <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-zinc-200">
+                        {card.topStrengths.map((str, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="mt-0.5 font-mono font-semibold text-emerald-400">
+                              {idx + 1}.
+                            </span>
+                            <span>{str}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-4">
+                      <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
+                        <Lightbulb className="h-4 w-4 text-amber-400" />
+                        <span>2 Gợi ý cải thiện thực tế</span>
+                      </div>
+                      <ul className="mt-2.5 space-y-2 text-xs leading-relaxed text-zinc-200">
+                        {card.actionableImprovements.map((imp, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="mt-0.5 font-mono font-semibold text-amber-400">
+                              {idx + 1}.
+                            </span>
+                            <span>{imp}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card Signature Branding Footer */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] bg-[#0A0C11] px-8 py-3.5 text-xs text-zinc-400">
+                <span className="font-semibold text-zinc-100">
+                  Verified by JudgeFlow AI × hustlyspace
+                </span>
+                <span className="text-zinc-500">
+                  Human-in-the-Loop Evaluation • Mã bài nộp:{' '}
+                  <code className="font-mono text-zinc-300">{card.submissionId}</code>
+                </span>
+              </div>
             </div>
           </div>
 
           {/* Recommended Next Competitions Section */}
-          <section className="mx-auto max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <section className="jf-card mx-auto max-w-4xl rounded-2xl p-6">
             <div className="flex items-center gap-2">
-              <Compass className="h-5 w-5 text-[#E85D3F]" />
-              <h3 className="text-lg font-bold text-[#0F2942]">
+              <Compass className="h-5 w-5 text-violet-400" />
+              <h3 className="text-lg font-semibold tracking-tight text-zinc-50">
                 Cuộc thi phù hợp tiếp theo trên hustlyspace
               </h3>
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-zinc-400">
               Được cá nhân hóa từ hồ sơ năng lực 6 tiêu chí của đội {card.teamName} để giữ chân sinh viên tiếp tục hành trình thi đấu.
             </p>
 
@@ -457,21 +476,21 @@ export function FeedbackCardPage() {
                 return (
                   <div
                     key={comp.competitionId}
-                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4"
+                    className="flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#161821] p-4 transition hover:border-violet-400/35"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-[#0F2942] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                        <span className="rounded-full border border-violet-400/25 bg-violet-500/15 px-2.5 py-0.5 text-[11px] font-medium text-violet-200">
                           {comp.category}
                         </span>
-                        <span className="text-[11px] font-medium text-slate-500">
+                        <span className="font-mono text-[11px] text-zinc-400">
                           {comp.timeline}
                         </span>
                       </div>
-                      <h4 className="mt-2.5 text-sm font-bold text-[#0F2942]">{comp.name}</h4>
-                      <p className="text-xs text-slate-500">{comp.organizer}</p>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-700">
-                        <strong>Lý do phù hợp:</strong> {comp.fitReason}
+                      <h4 className="mt-2.5 text-sm font-semibold text-zinc-50">{comp.name}</h4>
+                      <p className="text-xs text-zinc-400">{comp.organizer}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+                        <strong className="text-zinc-100">Lý do phù hợp:</strong> {comp.fitReason}
                       </p>
                     </div>
 
@@ -480,7 +499,7 @@ export function FeedbackCardPage() {
                         href={compUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E85D3F] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 transition hover:text-emerald-200"
                       >
                         <span>Khám phá cuộc thi trên hustlyspace</span>
                         <ExternalLink className="h-3.5 w-3.5" />

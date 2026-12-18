@@ -5,8 +5,9 @@ interface RadarChartSvgProps {
 }
 
 /**
- * Custom crisp SVG Radar Chart (1-5 scale) with generous horizontal/vertical padding
- * inside viewBox="0 0 460 320" so Vietnamese labels never clip on screen or in 2x PNG export.
+ * Custom crisp SVG Radar Chart (1-5 scale) in Obsidian dark craft.
+ * Preserves AG-05 viewBox="0 0 460 320" and exact label geometry so Vietnamese labels
+ * never clip on screen or in 2x html-to-image PNG export.
  */
 export function RadarChartSvg({ items }: RadarChartSvgProps) {
   if (items.length < 3) {
@@ -42,6 +43,13 @@ export function RadarChartSvg({ items }: RadarChartSvgProps) {
       role="img"
       aria-label="Biểu đồ Radar 6 tiêu chí năng lực"
     >
+      <defs>
+        <linearGradient id="jf-radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#8B5CF6" />
+          <stop offset="100%" stopColor="#10B981" />
+        </linearGradient>
+      </defs>
+
       {/* Concentric polygon grid rings (1..5) */}
       {levels.map((level) => {
         const ringPoints = items
@@ -54,9 +62,9 @@ export function RadarChartSvg({ items }: RadarChartSvgProps) {
           <polygon
             key={level}
             points={ringPoints}
-            fill={level % 2 === 0 ? '#F8FAFC' : 'none'}
-            stroke="#CBD5E1"
-            strokeWidth={level === 5 ? 1.4 : 0.9}
+            fill={level % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'none'}
+            stroke="rgba(255,255,255,0.10)"
+            strokeWidth={level === 5 ? 1.3 : 0.9}
             strokeDasharray={level === 5 ? undefined : '3 3'}
           />
         );
@@ -72,7 +80,7 @@ export function RadarChartSvg({ items }: RadarChartSvgProps) {
             y1={cy}
             x2={end.x}
             y2={end.y}
-            stroke="#CBD5E1"
+            stroke="rgba(255,255,255,0.08)"
             strokeWidth={1}
           />
         );
@@ -87,37 +95,39 @@ export function RadarChartSvg({ items }: RadarChartSvgProps) {
             x={pt.x + 6}
             y={pt.y + 3}
             fontSize="9"
-            fill="#64748B"
+            fill="#71717A"
             fontWeight="600"
+            fontFamily="JetBrains Mono, ui-monospace, monospace"
           >
             {level}
           </text>
         );
       })}
 
-      {/* Filled score polygon */}
+      {/* Luminous Violet-Emerald Gradient Polygon */}
       <polygon
         points={polygonPoints}
-        fill="rgba(232, 93, 63, 0.22)"
-        stroke="#E85D3F"
-        strokeWidth={2.5}
+        fill="url(#jf-radar-fill)"
+        fillOpacity={0.28}
+        stroke="#A78BFA"
+        strokeWidth={2.2}
         strokeLinejoin="round"
       />
 
-      {/* Vertex dots */}
+      {/* Glowing Emerald Vertex Dots */}
       {dataPoints.map((pt, idx) => (
         <circle
           key={`dot-${items[idx].criterionId}`}
           cx={pt.x}
           cy={pt.y}
           r={4.2}
-          fill="#0F2942"
-          stroke="#FFFFFF"
-          strokeWidth={1.8}
+          fill="#34D399"
+          stroke="#0D0F14"
+          strokeWidth={2}
         />
       ))}
 
-      {/* Axis labels with safe >= 26px vertical and >= 46px horizontal padding */}
+      {/* Axis Labels (AG-05 safe padding geometry preserved) */}
       {items.map((item, idx) => {
         const angle = (Math.PI * 2 * idx) / count - Math.PI / 2;
         const cos = Math.cos(angle);
@@ -141,8 +151,8 @@ export function RadarChartSvg({ items }: RadarChartSvgProps) {
               y={ly - 4}
               textAnchor={textAnchor}
               fontSize="11"
-              fontWeight="700"
-              fill="#0F2942"
+              fontWeight="600"
+              fill="#F4F4F5"
             >
               {displayName}
             </text>
@@ -152,7 +162,8 @@ export function RadarChartSvg({ items }: RadarChartSvgProps) {
               textAnchor={textAnchor}
               fontSize="10"
               fontWeight="600"
-              fill="#E85D3F"
+              fill="#34D399"
+              fontFamily="JetBrains Mono, ui-monospace, monospace"
             >
               {item.score}/5 ({item.weight}%)
             </text>

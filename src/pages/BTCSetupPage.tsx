@@ -137,16 +137,16 @@ export function BTCSetupPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="jf-card flex flex-wrap items-start justify-between gap-4 rounded-2xl p-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-[#E85D3F]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/[0.10] px-3 py-1 text-[11px] font-medium tracking-wide text-violet-300">
             <BookOpen className="h-3.5 w-3.5" />
             Bước 1 • Thiết lập Cuộc thi (BTC Setup)
           </div>
-          <h2 className="text-2xl font-bold text-[#0F2942]">
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-50">
             Trích xuất Rubric &amp; Quy chế từ Thể lệ PDF
           </h2>
-          <p className="max-w-2xl text-sm text-slate-600">
+          <p className="max-w-2xl text-sm text-zinc-400">
             Tải lên file PDF đề bài hoặc dán thể lệ để Gemini 3.5 Flash-Lite tự động cấu trúc hóa bảng tiêu chí chấm điểm (tổng 100%) và bộ quy tắc Compliance Gate. Hoặc dùng 1-Click Demo cho HACK@HUSTLY 2026.
           </p>
         </div>
@@ -154,30 +154,30 @@ export function BTCSetupPage() {
         <button
           type="button"
           onClick={() => setActiveTab('compliance-gate')}
-          className="jf-btn-navy inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-xs"
+          className="jf-btn-white inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm"
         >
           <span>Sang Compliance Gate</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Input Card: PDF / Text / 1-Click Demo */}
+      {/* Top Grid: PDF/Text Input + Competition Overview & Mandatory Rules */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-bold text-[#0F2942]">Nguồn thể lệ cuộc thi</h3>
+        <div className="jf-card space-y-4 rounded-2xl p-6 lg:col-span-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-zinc-100">Nguồn thể lệ cuộc thi</h3>
             <button
               type="button"
               onClick={handleLoadOfficialRubric}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0F2942] hover:bg-slate-100"
+              className="jf-btn-ghost inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
               1-Click Nạp Rubric Chính thức
             </button>
           </div>
 
-          {/* PDF Drop / Picker */}
-          <div className="rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-5 text-center transition hover:border-[#E85D3F]/60">
+          {/* Sleek Dark Dropzone mirroring hustlyspace "Drop a file here to auto-fill" */}
+          <div className="rounded-xl border border-dashed border-white/[0.14] bg-white/[0.02] p-5 text-center transition hover:border-violet-400/40 hover:bg-violet-500/[0.04]">
             <input
               ref={fileInputRef}
               type="file"
@@ -185,20 +185,22 @@ export function BTCSetupPage() {
               onChange={handleFileChange}
               className="hidden"
             />
-            <FileUp className="mx-auto h-8 w-8 text-[#0F2942]" />
-            <p className="mt-2 text-sm font-semibold text-slate-800">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04]">
+              <FileUp className="h-5 w-5 text-violet-300" />
+            </div>
+            <p className="mt-2.5 text-sm font-semibold text-zinc-100">
               {selectedFile ? selectedFile.name : 'Tải lên file PDF Thể lệ / Booklet'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-zinc-400">
               {selectedFile
                 ? `Dung lượng: ${(selectedFile.size / (1024 * 1024)).toFixed(2)} MB (Giới hạn ≤ 3.5 MB)`
                 : 'Hỗ trợ PDF đa phương thức (≤ 3.5 MB) — gửi trực tiếp tới Gemini 3.5 Flash-Lite'}
             </p>
-            <div className="mt-3 flex justify-center gap-2">
+            <div className="mt-3.5 flex justify-center gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                className="jf-btn-ghost rounded-lg px-3.5 py-1.5 text-xs font-medium"
               >
                 {selectedFile ? 'Đổi file PDF' : 'Chọn file PDF'}
               </button>
@@ -209,7 +211,7 @@ export function BTCSetupPage() {
                     setSelectedFile(null);
                     if (fileInputRef.current) fileInputRef.current.value = '';
                   }}
-                  className="rounded-lg px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50"
+                  className="rounded-lg px-3 py-1.5 text-xs font-medium text-rose-400 hover:bg-rose-500/10"
                 >
                   Xóa file
                 </button>
@@ -220,13 +222,13 @@ export function BTCSetupPage() {
           {/* Textarea alternative */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label htmlFor="booklet-text" className="text-xs font-semibold text-slate-700">
+              <label htmlFor="booklet-text" className="text-xs font-medium text-zinc-300">
                 Hoặc dán nội dung thể lệ (Text)
               </label>
               <button
                 type="button"
                 onClick={() => setPastedText(SAMPLE_BOOKLET_SNIPPET)}
-                className="text-xs font-medium text-[#E85D3F] hover:underline"
+                className="text-xs font-medium text-violet-300 transition hover:text-violet-200 hover:underline"
               >
                 Điền mẫu HACK@HUSTLY
               </button>
@@ -237,7 +239,7 @@ export function BTCSetupPage() {
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
               placeholder="Dán thể lệ, quy định bắt buộc và bảng tiêu chí chấm điểm tại đây..."
-              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-[#0F2942] focus:outline-none"
+              className="w-full rounded-xl border border-white/[0.08] bg-[#0B0C10] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-400/60 focus:outline-none"
             />
           </div>
 
@@ -245,7 +247,7 @@ export function BTCSetupPage() {
             type="button"
             disabled={isExtracting}
             onClick={() => void handleExtractWithAI()}
-            className="jf-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold shadow-xs disabled:cursor-not-allowed disabled:opacity-60"
+            className="jf-btn-ai flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isExtracting ? (
               <>
@@ -254,7 +256,7 @@ export function BTCSetupPage() {
               </>
             ) : (
               <>
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 text-violet-300" />
                 <span>Trích xuất Rubric bằng AI</span>
               </>
             )}
@@ -275,63 +277,65 @@ export function BTCSetupPage() {
           ) : null}
 
           {notice ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+            <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.09] px-3.5 py-2.5 text-xs font-medium text-emerald-300">
               {notice}
             </div>
           ) : null}
         </div>
 
         {/* Active Competition Overview & Mandatory Rules */}
-        <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="jf-card space-y-5 rounded-2xl p-6 lg:col-span-7">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.07] pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#E85D3F]" />
-                <h3 className="text-lg font-bold text-[#0F2942]">{rubric.competitionName}</h3>
+                <FileText className="h-4 w-4 text-violet-400" />
+                <h3 className="text-lg font-semibold tracking-tight text-zinc-50">
+                  {rubric.competitionName}
+                </h3>
               </div>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Đơn vị tổ chức: <strong className="text-slate-700">{rubric.organizer}</strong> • Nguồn:{' '}
-                <span className="font-medium text-slate-700">{rubricSourceLabel}</span>
+              <p className="mt-1 text-xs text-zinc-400">
+                Đơn vị tổ chức: <strong className="text-zinc-200">{rubric.organizer}</strong> • Nguồn:{' '}
+                <span className="font-medium text-zinc-300">{rubricSourceLabel}</span>
               </p>
             </div>
             <div
-              className={`rounded-full px-3 py-1 text-xs font-bold ${
+              className={`rounded-full border px-3 py-1 font-mono text-xs font-semibold tabular-nums ${
                 totalWeight === 100
-                  ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
-                  : 'bg-rose-50 text-rose-700 ring-1 ring-rose-200'
+                  ? 'border-emerald-500/25 bg-emerald-500/[0.09] text-emerald-300'
+                  : 'border-rose-500/25 bg-rose-500/[0.09] text-rose-300'
               }`}
             >
-              Tổng trọng số: {totalWeight}% {totalWeight === 100 ? '✓' : '(cần bằng 100%)'}
+              Tổng trọng số: {totalWeight}% {totalWeight === 100 ? '✓' : '(cần 100%)'}
             </div>
           </div>
 
-          <p className="text-sm text-slate-600">{rubric.summary}</p>
+          <p className="text-sm leading-relaxed text-zinc-300">{rubric.summary}</p>
 
           {/* Mandatory Rules Checklist */}
           <div className="space-y-2.5">
-            <h4 className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-slate-500 uppercase">
-              <ShieldCheck className="h-4 w-4 text-[#0F2942]" />
+            <h4 className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" />
               Quy định hợp lệ bắt buộc — Compliance Gate ({rubric.mandatoryRules.length} quy tắc)
             </h4>
             <div className="grid gap-2.5 sm:grid-cols-2">
               {rubric.mandatoryRules.map((rule) => (
                 <div
                   key={rule.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs"
+                  className="rounded-xl border border-white/[0.07] bg-[#161821] p-3 text-xs transition hover:border-white/[0.14]"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-semibold text-[#0F2942]">{rule.title}</span>
+                    <span className="font-semibold text-zinc-100">{rule.title}</span>
                     <span
-                      className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                      className={`shrink-0 rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                         rule.severity === 'FAIL'
-                          ? 'bg-rose-100 text-rose-700'
-                          : 'bg-amber-100 text-amber-800'
+                          ? 'border-rose-500/25 bg-rose-500/[0.10] text-rose-300'
+                          : 'border-amber-500/25 bg-amber-500/[0.10] text-amber-300'
                       }`}
                     >
                       {rule.severity}
                     </span>
                   </div>
-                  <p className="mt-1 text-slate-600">{rule.description}</p>
+                  <p className="mt-1 leading-relaxed text-zinc-400">{rule.description}</p>
                 </div>
               ))}
             </div>
@@ -339,43 +343,43 @@ export function BTCSetupPage() {
         </div>
       </div>
 
-      {/* Full-Width Editable 6-Criterion Rubric Table (Zero Right-Edge Clipping) */}
-      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      {/* Full-Width Editable 6-Criterion Rubric Table (AG-06 Zero Right-Edge Clipping Preserved) */}
+      <section className="jf-card space-y-3 rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-xs font-bold tracking-wide text-slate-500 uppercase">
+          <h4 className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
             Bảng tiêu chí chấm điểm ({rubric.criteria.length} tiêu chí — BTC có thể chỉnh sửa trực tiếp)
           </h4>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-zinc-500">
             Hiển thị đầy đủ 5 cột (Tiêu chí • Trọng số • Mức 1 • Mức 3 • Mức 5)
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0D0F14]">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-slate-50 text-slate-600">
+            <thead className="bg-white/[0.03] text-zinc-400">
               <tr>
-                <th className="w-[175px] min-w-[155px] border-b border-slate-200 px-3.5 py-3 font-semibold">
+                <th className="w-[175px] min-w-[155px] border-b border-white/[0.08] px-3.5 py-3 font-semibold">
                   Tiêu chí
                 </th>
-                <th className="w-[92px] min-w-[84px] border-b border-slate-200 px-3 py-3 font-semibold">
+                <th className="w-[92px] min-w-[84px] border-b border-white/[0.08] px-3 py-3 font-semibold">
                   Trọng số
                 </th>
-                <th className="border-b border-slate-200 px-3.5 py-3 font-semibold">Mức 1 (Thấp)</th>
-                <th className="border-b border-slate-200 px-3.5 py-3 font-semibold">Mức 3 (Đạt)</th>
-                <th className="border-b border-slate-200 px-3.5 py-3 font-semibold">
+                <th className="border-b border-white/[0.08] px-3.5 py-3 font-semibold">Mức 1 (Thấp)</th>
+                <th className="border-b border-white/[0.08] px-3.5 py-3 font-semibold">Mức 3 (Đạt)</th>
+                <th className="border-b border-white/[0.08] px-3.5 py-3 font-semibold">
                   Mức 5 (Xuất sắc)
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/[0.06]">
               {rubric.criteria.map((c) => (
-                <tr key={c.id} className="align-top hover:bg-slate-50/50">
+                <tr key={c.id} className="align-top transition hover:bg-white/[0.02]">
                   <td className="w-[175px] min-w-[155px] px-3.5 py-3">
                     <textarea
                       rows={2}
                       value={c.name}
                       onChange={(e) => handleCriterionUpdate(c.id, 'name', e.target.value)}
-                      className="w-full resize-none rounded border border-transparent bg-transparent leading-snug font-semibold text-[#0F2942] hover:border-slate-300 focus:border-[#0F2942] focus:bg-white focus:px-1.5 focus:py-0.5 focus:outline-none"
+                      className="w-full resize-none rounded-lg border border-transparent bg-transparent leading-snug font-semibold text-zinc-100 hover:border-white/[0.12] focus:border-violet-400/60 focus:bg-[#0B0C10] focus:px-2 focus:py-1 focus:outline-none"
                     />
                   </td>
                   <td className="w-[92px] min-w-[84px] px-3 py-3">
@@ -386,14 +390,14 @@ export function BTCSetupPage() {
                         max={100}
                         value={c.weight}
                         onChange={(e) => handleCriterionUpdate(c.id, 'weight', e.target.value)}
-                        className="w-14 rounded border border-slate-200 bg-white px-1.5 py-1 text-center font-bold text-[#E85D3F] focus:border-[#0F2942] focus:outline-none"
+                        className="w-14 rounded-lg border border-white/[0.10] bg-[#0B0C10] px-1.5 py-1 text-center font-mono font-semibold tabular-nums text-violet-300 focus:border-violet-400/60 focus:outline-none"
                       />
-                      <span className="text-slate-400">%</span>
+                      <span className="font-mono text-zinc-500">%</span>
                     </div>
                   </td>
-                  <td className="px-3.5 py-3 leading-relaxed text-slate-600">{c.level1}</td>
-                  <td className="px-3.5 py-3 leading-relaxed text-slate-700">{c.level3}</td>
-                  <td className="px-3.5 py-3 leading-relaxed font-medium text-slate-800">
+                  <td className="px-3.5 py-3 leading-relaxed text-zinc-400">{c.level1}</td>
+                  <td className="px-3.5 py-3 leading-relaxed text-zinc-300">{c.level3}</td>
+                  <td className="px-3.5 py-3 leading-relaxed font-medium text-zinc-100">
                     {c.level5}
                   </td>
                 </tr>

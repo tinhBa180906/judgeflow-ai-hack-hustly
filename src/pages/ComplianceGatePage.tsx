@@ -161,16 +161,16 @@ export function ComplianceGatePage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <div className="jf-card flex flex-wrap items-start justify-between gap-4 rounded-2xl p-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-[#E85D3F]">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/25 bg-violet-500/[0.10] px-3 py-1 text-[11px] font-medium tracking-wide text-violet-300">
             <ShieldAlert className="h-3.5 w-3.5" />
             Bước 2 • Cổng Kiểm duyệt Quy chế (Compliance Gate)
           </div>
-          <h2 className="text-2xl font-bold text-[#0F2942]">
+          <h2 className="text-2xl font-semibold tracking-tight text-zinc-50">
             Danh sách Đội thi &amp; Phát hiện Vi phạm Quy chế
           </h2>
-          <p className="max-w-2xl text-sm text-slate-600">
+          <p className="max-w-2xl text-sm text-zinc-400">
             Kết hợp kiểm tra metadata xác định (số trang A4, link prototype, ảnh chụp Câu 1, thời lượng video) với phân tích ngữ nghĩa của Gemini 3.5 Flash-Lite. AI chỉ cảnh báo kèm bằng chứng — không tự ý loại đội thi mù quáng.
           </p>
         </div>
@@ -179,7 +179,7 @@ export function ComplianceGatePage() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0F2942] hover:bg-slate-50"
+            className="jf-btn-ghost inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-medium"
           >
             <Plus className="h-4 w-4" />
             <span>Thêm bài nộp mới</span>
@@ -187,7 +187,7 @@ export function ComplianceGatePage() {
           <button
             type="button"
             onClick={() => setActiveTab('judging-copilot')}
-            className="jf-btn-navy inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-xs"
+            className="jf-btn-white inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm"
           >
             <span>Sang Judging Copilot</span>
             <ArrowRight className="h-4 w-4" />
@@ -195,23 +195,43 @@ export function ComplianceGatePage() {
         </div>
       </div>
 
-      {/* Summary Metrics Strip */}
+      {/* 4 Dark Bento KPI Stat Tiles (inspired by hustlyspace Overview metrics) */}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-          <p className="text-xs font-medium text-slate-500">Tổng đội thi</p>
-          <p className="mt-1 text-2xl font-bold text-[#0F2942]">{submissions.length}</p>
+        <div className="jf-card relative overflow-hidden rounded-2xl p-4">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+          <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
+            Tổng đội thi
+          </p>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-zinc-50">
+            {submissions.length}
+          </p>
         </div>
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-          <p className="text-xs font-medium text-emerald-700">Hợp lệ (PASS)</p>
-          <p className="mt-1 text-2xl font-bold text-emerald-700">{stats.pass}</p>
+        <div className="jf-card relative overflow-hidden rounded-2xl p-4">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
+          <p className="text-[11px] font-medium tracking-[0.14em] text-emerald-400/80 uppercase">
+            Hợp lệ (PASS)
+          </p>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-emerald-300">
+            {stats.pass}
+          </p>
         </div>
-        <div className="rounded-xl border border-rose-200 bg-rose-50/50 p-4">
-          <p className="text-xs font-medium text-rose-700">Cần lưu ý / Lỗi (FAIL)</p>
-          <p className="mt-1 text-2xl font-bold text-rose-700">{stats.fail + stats.warning}</p>
+        <div className="jf-card relative overflow-hidden rounded-2xl p-4">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400/50 to-transparent" />
+          <p className="text-[11px] font-medium tracking-[0.14em] text-rose-400/80 uppercase">
+            Cần lưu ý / FAIL
+          </p>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-rose-300">
+            {stats.fail + stats.warning}
+          </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p className="text-xs font-medium text-slate-600">Chưa chạy AI</p>
-          <p className="mt-1 text-2xl font-bold text-slate-700">{stats.pending}</p>
+        <div className="jf-card relative overflow-hidden rounded-2xl p-4">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/40 to-transparent" />
+          <p className="text-[11px] font-medium tracking-[0.14em] text-zinc-400 uppercase">
+            Chưa chạy AI
+          </p>
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-zinc-300">
+            {stats.pending}
+          </p>
         </div>
       </div>
 
@@ -234,33 +254,35 @@ export function ComplianceGatePage() {
           return (
             <article
               key={sub.id}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition hover:border-slate-300"
+              className="jf-card rounded-2xl p-6 transition hover:border-white/[0.15]"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="text-lg font-bold text-[#0F2942]">{sub.teamName}</h3>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                    <h3 className="text-lg font-semibold tracking-tight text-zinc-50">
+                      {sub.teamName}
+                    </h3>
+                    <span className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] font-medium text-zinc-300">
                       {sub.direction}
                     </span>
                     <StatusBadge status={evaluation ? evaluation.overallStatus : 'PENDING'} size="md" />
                   </div>
-                  <p className="text-sm font-medium text-slate-800">{sub.projectName}</p>
-                  {sub.tagline ? <p className="text-xs text-slate-500">{sub.tagline}</p> : null}
+                  <p className="text-sm font-medium text-zinc-200">{sub.projectName}</p>
+                  {sub.tagline ? <p className="text-xs text-zinc-400">{sub.tagline}</p> : null}
 
                   {/* Metadata quick strip */}
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-xs text-slate-600">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 font-mono text-[11px] tabular-nums text-zinc-400">
                     <span className="inline-flex items-center gap-1">
-                      <Users className="h-3.5 w-3.5 text-slate-400" />
+                      <Users className="h-3.5 w-3.5 text-zinc-500" />
                       {sub.memberCount} thành viên
                     </span>
-                    <span className={sub.pageCount > 1 ? 'font-semibold text-rose-600' : ''}>
+                    <span className={sub.pageCount > 1 ? 'font-semibold text-rose-300' : ''}>
                       Memo: {sub.pageCount} trang A4
                     </span>
-                    <span className={sub.videoDurationSec > 180 ? 'font-semibold text-rose-600' : ''}>
+                    <span className={sub.videoDurationSec > 180 ? 'font-semibold text-rose-300' : ''}>
                       Video: {sub.videoDurationSec}s
                     </span>
-                    <span className={!sub.hasScreenshotInQ1 ? 'font-semibold text-rose-600' : ''}>
+                    <span className={!sub.hasScreenshotInQ1 ? 'font-semibold text-rose-300' : 'text-emerald-300/90'}>
                       Ảnh Câu 1: {sub.hasScreenshotInQ1 ? 'Có' : 'Thiếu'}
                     </span>
                     {sub.prototypeUrl ? (
@@ -268,12 +290,12 @@ export function ComplianceGatePage() {
                         href={sub.prototypeUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-[#0F2942] underline"
+                        className="inline-flex items-center gap-1 font-medium text-violet-300 underline decoration-violet-400/40 underline-offset-2 hover:text-violet-200"
                       >
                         Prototype <ExternalLink className="h-3 w-3" />
                       </a>
                     ) : (
-                      <span className="font-semibold text-rose-600">Thiếu Link Prototype</span>
+                      <span className="font-semibold text-rose-300">Thiếu Link Prototype</span>
                     )}
                   </div>
                 </div>
@@ -283,7 +305,7 @@ export function ComplianceGatePage() {
                     type="button"
                     disabled={evaluatingId !== null}
                     onClick={() => void handleRunEvaluation(sub)}
-                    className="jf-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold shadow-xs disabled:cursor-not-allowed disabled:opacity-60"
+                    className="jf-btn-ai inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isRunning ? (
                       <>
@@ -292,7 +314,7 @@ export function ComplianceGatePage() {
                       </>
                     ) : (
                       <>
-                        <Sparkles className="h-4 w-4" />
+                        <Sparkles className="h-4 w-4 text-violet-300" />
                         <span>
                           {evaluation
                             ? 'Chạy lại AI Kiểm tra'
@@ -305,7 +327,7 @@ export function ComplianceGatePage() {
                   <button
                     type="button"
                     onClick={() => handleJumpToJudging(sub.id)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#0F2942] bg-white px-4 py-2.5 text-xs font-semibold text-[#0F2942] hover:bg-slate-50"
+                    className="jf-btn-white inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs"
                   >
                     <span>Chấm bài này</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -315,42 +337,55 @@ export function ComplianceGatePage() {
 
               {/* Compliance Issues Section (if evaluated) */}
               {evaluation ? (
-                <div className="mt-5 border-t border-slate-100 pt-4">
+                <div className="mt-5 border-t border-white/[0.07] pt-4">
                   {evaluation.issues.length === 0 ? (
-                    <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-2.5 text-xs font-medium text-emerald-800">
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                    <div className="flex items-center gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.08] px-4 py-2.5 text-xs font-medium text-emerald-300">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                       <span>
                         Không phát hiện vi phạm quy chế. Đã trích xuất bằng chứng cho{' '}
-                        <strong>{evaluation.criteriaEvaluations.length}</strong> tiêu chí — sẵn sàng cho giám khảo chấm điểm.
+                        <strong className="font-mono text-emerald-200">
+                          {evaluation.criteriaEvaluations.length}
+                        </strong>{' '}
+                        tiêu chí — sẵn sàng cho giám khảo chấm điểm.
                       </span>
                     </div>
                   ) : (
-                    <div className="space-y-2">
-                      <p className="text-xs font-bold tracking-wide text-rose-700 uppercase">
+                    <div className="space-y-2.5">
+                      <p className="text-[11px] font-medium tracking-[0.14em] text-rose-300 uppercase">
                         Phát hiện {evaluation.issues.length} cảnh báo / vi phạm quy chế:
                       </p>
-                      <div className="grid gap-2 sm:grid-cols-2">
+                      <div className="grid gap-2.5 sm:grid-cols-2">
                         {evaluation.issues.map((issue, idx) => (
                           <div
                             key={`${issue.ruleId}-${idx}`}
-                            className={`rounded-xl border p-3 text-xs ${
+                            className={`rounded-xl border p-3.5 text-xs ${
                               issue.severity === 'FAIL'
-                                ? 'border-rose-200 bg-rose-50/70 text-rose-900'
-                                : 'border-amber-200 bg-amber-50/70 text-amber-900'
+                                ? 'border-rose-500/25 bg-rose-500/[0.07] text-rose-100'
+                                : 'border-amber-500/25 bg-amber-500/[0.07] text-amber-100'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1 font-bold">
-                                <AlertTriangle className="h-3.5 w-3.5" />
+                              <span className="inline-flex items-center gap-1.5 font-semibold">
+                                <AlertTriangle
+                                  className={`h-3.5 w-3.5 ${
+                                    issue.severity === 'FAIL' ? 'text-rose-400' : 'text-amber-400'
+                                  }`}
+                                />
                                 {issue.ruleTitle}
                               </span>
-                              <span className="rounded bg-white/80 px-1.5 py-0.5 font-mono text-[10px] font-bold">
+                              <span
+                                className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                  issue.severity === 'FAIL'
+                                    ? 'border-rose-500/30 bg-rose-500/15 text-rose-300'
+                                    : 'border-amber-500/30 bg-amber-500/15 text-amber-300'
+                                }`}
+                              >
                                 {issue.severity}
                               </span>
                             </div>
-                            <p className="mt-1">{issue.reason}</p>
+                            <p className="mt-1.5 leading-relaxed text-zinc-200">{issue.reason}</p>
                             {issue.evidenceQuote ? (
-                              <p className="mt-1.5 rounded bg-white/70 px-2 py-1 font-mono text-[11px] text-slate-700">
+                              <p className="mt-2 rounded-lg border border-white/[0.06] bg-[#0B0C10]/80 px-2.5 py-1.5 font-mono text-[11px] text-zinc-300">
                                 Bằng chứng: &ldquo;{issue.evidenceQuote}&rdquo;
                               </p>
                             ) : null}
@@ -366,23 +401,23 @@ export function ComplianceGatePage() {
         })}
       </div>
 
-      {/* Add Custom Submission Modal */}
+      {/* Add Custom Submission Dark Modal */}
       {showAddModal ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-labelledby="add-submission-title"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 id="add-submission-title" className="text-lg font-bold text-[#0F2942]">
+          <div className="jf-card-elevated max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl p-6 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
+              <h3 id="add-submission-title" className="text-lg font-semibold text-zinc-50">
                 Thêm bài nộp mới để kiểm tra AI
               </h3>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1 text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -391,36 +426,36 @@ export function ComplianceGatePage() {
             <form onSubmit={(e) => void handleAddCustomSubmission(e)} className="mt-4 space-y-4">
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Tên đội thi *</label>
+                  <label className="text-xs font-medium text-zinc-300">Tên đội thi *</label>
                   <input
                     type="text"
                     required
                     value={customTeamName}
                     onChange={(e) => setCustomTeamName(e.target.value)}
                     placeholder="VD: Team NovaAI"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0F2942] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-400/60 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Tên dự án *</label>
+                  <label className="text-xs font-medium text-zinc-300">Tên dự án *</label>
                   <input
                     type="text"
                     required
                     value={customProjectName}
                     onChange={(e) => setCustomProjectName(e.target.value)}
                     placeholder="VD: Hustly Mentor Match"
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#0F2942] focus:outline-none"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-3 py-2 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-400/60 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Hướng</label>
+                  <label className="text-xs font-medium text-zinc-300">Hướng</label>
                   <select
                     value={customDirection}
                     onChange={(e) => setCustomDirection(e.target.value as SolutionDirection)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-2.5 py-2 text-sm text-zinc-100 focus:border-violet-400/60 focus:outline-none"
                   >
                     <option value="Enhance">Enhance</option>
                     <option value="Expand">Expand</option>
@@ -428,58 +463,58 @@ export function ComplianceGatePage() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Số TV</label>
+                  <label className="text-xs font-medium text-zinc-300">Số TV</label>
                   <input
                     type="number"
                     min={1}
                     max={10}
                     value={customMemberCount}
                     onChange={(e) => setCustomMemberCount(Number(e.target.value))}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-2.5 py-2 font-mono text-sm text-zinc-100"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Số trang A4</label>
+                  <label className="text-xs font-medium text-zinc-300">Số trang A4</label>
                   <input
                     type="number"
                     min={1}
                     max={10}
                     value={customPageCount}
                     onChange={(e) => setCustomPageCount(Number(e.target.value))}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-2.5 py-2 font-mono text-sm text-zinc-100"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Video (giây)</label>
+                  <label className="text-xs font-medium text-zinc-300">Video (giây)</label>
                   <input
                     type="number"
                     min={0}
                     max={600}
                     value={customVideoSec}
                     onChange={(e) => setCustomVideoSec(Number(e.target.value))}
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-2.5 py-2 font-mono text-sm text-zinc-100"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="text-xs font-semibold text-slate-700">Link Prototype</label>
+                  <label className="text-xs font-medium text-zinc-300">Link Prototype</label>
                   <input
                     type="text"
                     value={customPrototypeUrl}
                     onChange={(e) => setCustomPrototypeUrl(e.target.value)}
                     placeholder="https://..."
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] px-3 py-2 text-sm text-zinc-100"
                   />
                 </div>
                 <div className="flex items-end pb-2">
-                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
+                  <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-zinc-300">
                     <input
                       type="checkbox"
                       checked={customHasScreenshot}
                       onChange={(e) => setCustomHasScreenshot(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300"
+                      className="h-4 w-4 rounded border-white/20 bg-[#0B0C10] accent-violet-500"
                     />
                     Có ảnh chụp màn hình sản phẩm thật ở Câu 1
                   </label>
@@ -487,7 +522,7 @@ export function ComplianceGatePage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-700">
+                <label className="text-xs font-medium text-zinc-300">
                   Tải PDF bài nộp (≤ 3.5 MB) — tùy chọn
                 </label>
                 <div className="flex items-center gap-3">
@@ -501,16 +536,16 @@ export function ComplianceGatePage() {
                   <button
                     type="button"
                     onClick={() => pdfInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                    className="jf-btn-ghost inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium"
                   >
-                    <FileUp className="h-3.5 w-3.5" />
+                    <FileUp className="h-3.5 w-3.5 text-violet-300" />
                     {customPdfFile ? customPdfFile.name : 'Chọn file PDF'}
                   </button>
                   {customPdfFile ? (
                     <button
                       type="button"
                       onClick={() => setCustomPdfFile(null)}
-                      className="text-xs text-rose-600 hover:underline"
+                      className="text-xs text-rose-400 hover:underline"
                     >
                       Bỏ file
                     </button>
@@ -519,7 +554,7 @@ export function ComplianceGatePage() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700">
+                <label className="text-xs font-medium text-zinc-300">
                   Nội dung Founder Memo (Text)
                 </label>
                 <textarea
@@ -527,12 +562,12 @@ export function ComplianceGatePage() {
                   value={customContentText}
                   onChange={(e) => setCustomContentText(e.target.value)}
                   placeholder="Dán nội dung Founder Memo của đội thi..."
-                  className="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-[#0F2942] focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-white/[0.10] bg-[#0B0C10] p-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-400/60 focus:outline-none"
                 />
               </div>
 
               {modalError ? (
-                <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+                <p className="rounded-lg border border-rose-500/25 bg-rose-500/10 px-3 py-2 text-xs font-medium text-rose-300">
                   {modalError}
                 </p>
               ) : null}
@@ -541,13 +576,13 @@ export function ComplianceGatePage() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  className="jf-btn-ghost rounded-xl px-4 py-2 text-xs font-medium"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
-                  className="jf-btn-navy rounded-xl px-4 py-2 text-xs font-semibold"
+                  className="jf-btn-white rounded-xl px-4 py-2 text-xs"
                 >
                   Lưu bài nộp vào danh sách
                 </button>

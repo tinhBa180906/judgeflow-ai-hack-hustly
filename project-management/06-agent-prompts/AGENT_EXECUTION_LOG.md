@@ -103,3 +103,12 @@
   - Moved `mx-auto max-w-4xl` to an outer wrapper in `src/pages/FeedbackCardPage.tsx` so `cardRef` has zero outer margin, added `break-words` to the header title, and passed explicit `width`, `height`, `canvasWidth`, `canvasHeight`, and `style: { margin: '0', maxWidth: 'none', ... }` to `toPng()` (`html-to-image`) to eliminate right-edge PNG clipping.
   - Tightened `SYSTEM_INSTRUCTION` in `api/evaluate-submission.ts` to evaluate each rule independently and skip deterministic metadata duplicates.
   - Upgraded `mergeComplianceIssues()` in `api/_lib/schemas.ts` with topic-based deduplication across arbitrary AI-extracted rubric IDs plus a strict safety guard preventing false-positive team-size violations when `2 <= memberCount <= 3`.
+
+### AG-08 | Task T-08f — Artistic UI Overhaul: Native `hustlyspace.com` Obsidian Dark Craft
+- **Date:** 2026-12-18
+- **Status:** `COMPLETED` (`CONFIRMED`)
+- **Summary:**
+  - Presentation-only visual overhaul synchronizing JudgeFlow AI with `hustlyspace.com`'s dark obsidian design language (`#09090B` ambient canvas with subtle violet/emerald mist & dot texture, `#111216` matte carbon cards with `1px` `white/[0.08]` borders, `Plus Jakarta Sans` + `JetBrains Mono` typography).
+  - Applied hustlyspace button hierarchy: crisp pure-white primary CTAs (`.jf-btn-white`) and luminous violet-indigo AI CTAs (`.jf-btn-ai`), restrained semantic badges (`#34D399` emerald, `#A78BFA` violet, `#FB7185` rose, `#FBBF24` amber).
+  - Redesigned `RadarChartSvg.tsx` (violet-emerald gradient fill + luminous `#34D399` dots, preserving `AG-05` `viewBox="0 0 460 320"`) and `FeedbackCardPage.tsx` (museum-grade `#0D0F14` collectible card preserving `AG-07` `toPng()` explicit sizing lock with `#0D0F14` background & zero inner `backdrop-blur`), plus `AG-06` full-width Tab 1 table.
+  - Verified zero modifications to `api/*`, `server/*`, `src/context/*`, `src/services/*`, `src/data/*`, `src/types/*`.
