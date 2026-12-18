@@ -281,7 +281,7 @@ export function BTCSetupPage() {
           ) : null}
         </div>
 
-        {/* Active Rubric & Mandatory Rules Preview/Editor */}
+        {/* Active Competition Overview & Mandatory Rules */}
         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs lg:col-span-7">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -306,56 +306,6 @@ export function BTCSetupPage() {
           </div>
 
           <p className="text-sm text-slate-600">{rubric.summary}</p>
-
-          {/* Editable 6-Criterion Table */}
-          <div className="space-y-2.5">
-            <h4 className="text-xs font-bold tracking-wide text-slate-500 uppercase">
-              Bảng tiêu chí chấm điểm ({rubric.criteria.length} tiêu chí — BTC có thể chỉnh sửa trực tiếp)
-            </h4>
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full min-w-[700px] border-collapse text-left text-xs">
-                <thead className="bg-slate-50 text-slate-600">
-                  <tr>
-                    <th className="w-[165px] min-w-[155px] border-b border-slate-200 px-3 py-2.5 font-semibold">Tiêu chí</th>
-                    <th className="w-[88px] min-w-[84px] border-b border-slate-200 px-3 py-2.5 font-semibold">Trọng số</th>
-                    <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Mức 1 (Thấp)</th>
-                    <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Mức 3 (Đạt)</th>
-                    <th className="border-b border-slate-200 px-3 py-2.5 font-semibold">Mức 5 (Xuất sắc)</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {rubric.criteria.map((c) => (
-                    <tr key={c.id} className="align-top hover:bg-slate-50/50">
-                      <td className="w-[165px] min-w-[155px] px-3 py-2.5">
-                        <textarea
-                          rows={2}
-                          value={c.name}
-                          onChange={(e) => handleCriterionUpdate(c.id, 'name', e.target.value)}
-                          className="w-full resize-none rounded border border-transparent bg-transparent leading-snug font-semibold text-[#0F2942] hover:border-slate-300 focus:border-[#0F2942] focus:bg-white focus:px-1.5 focus:py-0.5 focus:outline-none"
-                        />
-                      </td>
-                      <td className="w-[88px] min-w-[84px] px-3 py-2.5">
-                        <div className="flex items-center gap-1">
-                          <input
-                            type="number"
-                            min={1}
-                            max={100}
-                            value={c.weight}
-                            onChange={(e) => handleCriterionUpdate(c.id, 'weight', e.target.value)}
-                            className="w-14 rounded border border-slate-200 bg-white px-1.5 py-1 text-center font-bold text-[#E85D3F] focus:border-[#0F2942] focus:outline-none"
-                          />
-                          <span className="text-slate-400">%</span>
-                        </div>
-                      </td>
-                      <td className="px-3 py-2.5 text-slate-600">{c.level1}</td>
-                      <td className="px-3 py-2.5 text-slate-700">{c.level3}</td>
-                      <td className="px-3 py-2.5 font-medium text-slate-800">{c.level5}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
 
           {/* Mandatory Rules Checklist */}
           <div className="space-y-2.5">
@@ -388,6 +338,70 @@ export function BTCSetupPage() {
           </div>
         </div>
       </div>
+
+      {/* Full-Width Editable 6-Criterion Rubric Table (Zero Right-Edge Clipping) */}
+      <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h4 className="text-xs font-bold tracking-wide text-slate-500 uppercase">
+            Bảng tiêu chí chấm điểm ({rubric.criteria.length} tiêu chí — BTC có thể chỉnh sửa trực tiếp)
+          </h4>
+          <span className="text-xs text-slate-500">
+            Hiển thị đầy đủ 5 cột (Tiêu chí • Trọng số • Mức 1 • Mức 3 • Mức 5)
+          </span>
+        </div>
+
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full border-collapse text-left text-xs">
+            <thead className="bg-slate-50 text-slate-600">
+              <tr>
+                <th className="w-[175px] min-w-[155px] border-b border-slate-200 px-3.5 py-3 font-semibold">
+                  Tiêu chí
+                </th>
+                <th className="w-[92px] min-w-[84px] border-b border-slate-200 px-3 py-3 font-semibold">
+                  Trọng số
+                </th>
+                <th className="border-b border-slate-200 px-3.5 py-3 font-semibold">Mức 1 (Thấp)</th>
+                <th className="border-b border-slate-200 px-3.5 py-3 font-semibold">Mức 3 (Đạt)</th>
+                <th className="border-b border-slate-200 px-3.5 py-3 font-semibold">
+                  Mức 5 (Xuất sắc)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {rubric.criteria.map((c) => (
+                <tr key={c.id} className="align-top hover:bg-slate-50/50">
+                  <td className="w-[175px] min-w-[155px] px-3.5 py-3">
+                    <textarea
+                      rows={2}
+                      value={c.name}
+                      onChange={(e) => handleCriterionUpdate(c.id, 'name', e.target.value)}
+                      className="w-full resize-none rounded border border-transparent bg-transparent leading-snug font-semibold text-[#0F2942] hover:border-slate-300 focus:border-[#0F2942] focus:bg-white focus:px-1.5 focus:py-0.5 focus:outline-none"
+                    />
+                  </td>
+                  <td className="w-[92px] min-w-[84px] px-3 py-3">
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="number"
+                        min={1}
+                        max={100}
+                        value={c.weight}
+                        onChange={(e) => handleCriterionUpdate(c.id, 'weight', e.target.value)}
+                        className="w-14 rounded border border-slate-200 bg-white px-1.5 py-1 text-center font-bold text-[#E85D3F] focus:border-[#0F2942] focus:outline-none"
+                      />
+                      <span className="text-slate-400">%</span>
+                    </div>
+                  </td>
+                  <td className="px-3.5 py-3 leading-relaxed text-slate-600">{c.level1}</td>
+                  <td className="px-3.5 py-3 leading-relaxed text-slate-700">{c.level3}</td>
+                  <td className="px-3.5 py-3 leading-relaxed font-medium text-slate-800">
+                    {c.level5}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { GoogleGenAI, type Part, type Schema } from '@google/genai';
 import type { z } from 'zod';
-import type { AiTelemetryMeta, ApiErrorResponse } from '../../src/types/judgeflow.ts';
+import type { AiTelemetryMeta, ApiErrorResponse } from '../../src/types/judgeflow.js';
 
 export const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite';
 

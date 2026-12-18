@@ -1,17 +1,18 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { PUBLIC_COMPETITION_CATALOG } from '../src/data/demoData.ts';
+import { PUBLIC_COMPETITION_CATALOG } from './_lib/catalog.js';
 import type {
   GenerateFeedbackResponse,
   NextCompetitionRecommendation,
   PublicCompetitionItem,
-} from '../src/types/judgeflow.ts';
-import { AppApiError, generateStructuredJson, mapUnknownError } from './_lib/gemini.ts';
+} from '../src/types/judgeflow.js';
+import { AppApiError, generateStructuredJson } from './_lib/gemini.js';
+import { parseJsonRequestBody, sendApiError } from './_lib/http.js';
 import {
   aiFeedbackOutputSchema,
   calculateDeterministicScore,
   geminiGenerateFeedbackSchema,
   generateFeedbackRequestSchema,
-} from './_lib/schemas.ts';
+} from './_lib/schemas.js';
 
 const SYSTEM_INSTRUCTION = `Bạn là cố vấn phản hồi năng lực (Student Verified Feedback Coach) của JudgeFlow AI.
 Dựa trên điểm số CHÍNH THỨC do giám khảo chấm (thang 1–5 theo từng tiêu chí), ghi chú của giám khảo, và bằng chứng đã đánh giá, hãy tạo nội dung Thẻ phản hồi năng lực cá nhân hóa cho đội thi sinh viên bằng tiếng Việt mang tính xây dựng, cụ thể và động viên:
@@ -148,22 +149,22 @@ ${JSON.stringify(
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  if (req.method !== 'POST') {
-    res.status(405).json({
-      error: {
-        code: 'METHOD_NOT_ALLOWED',
-        message: 'Endpoint /api/generate-feedback chỉ hỗ trợ phương thức POST.',
-        retryable: false,
-      },
-    });
-    return;
-  }
-
   try {
-    const result = await processGenerateFeedback(req.body);
+    if (req.method !== 'POST') {
+      res.status(405).json({
+        error: {
+          code: 'METHOD_NOT_ALLOWED',
+          message: 'Endpoint /api/generate-feedback chỉ hỗ trợ phương thức POST.',
+          retryable: false,
+        },
+      });
+      return;
+    }
+
+    const body = await parseJsonRequestBody(req);
+    const result = await processGenerateFeedback(body);
     res.status(200).json(result);
   } catch (err) {
-    const apiErr = mapUnknownError(err);
-    res.status(apiErr.statusCode).json(apiErr.toResponse());
+    sendApiError(res, '/api/generate-feedback', err);
   }
 }

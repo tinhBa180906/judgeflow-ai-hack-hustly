@@ -7,8 +7,8 @@ import type {
   CriterionScoreItem,
   RubricCriterion,
   Submission,
-} from '../../src/types/judgeflow.ts';
-import { AppApiError } from './gemini.ts';
+} from '../../src/types/judgeflow.js';
+import { AppApiError } from './gemini.js';
 
 export const MAX_PDF_DECODED_BYTES = Math.floor(3.5 * 1024 * 1024); // ~3.5 MB
 

@@ -3,8 +3,9 @@ import type { Part } from '@google/genai';
 import type {
   CriterionEvaluation,
   EvaluateSubmissionResponse,
-} from '../src/types/judgeflow.ts';
-import { AppApiError, generateStructuredJson, mapUnknownError } from './_lib/gemini.ts';
+} from '../src/types/judgeflow.js';
+import { AppApiError, generateStructuredJson } from './_lib/gemini.js';
+import { parseJsonRequestBody, sendApiError } from './_lib/http.js';
 import {
   assertPdfSizeWithinLimit,
   evaluateSubmissionRequestSchema,
@@ -12,7 +13,7 @@ import {
   mergeComplianceIssues,
   runDeterministicComplianceChecks,
   submissionEvaluationSchema,
-} from './_lib/schemas.ts';
+} from './_lib/schemas.js';
 
 const SYSTEM_INSTRUCTION = `Bạn là JudgeFlow AI — Trợ lý chấm thi neo bằng chứng (Evidence-Anchored Judging Copilot, Human-in-the-Loop).
 Bạn KHÔNG thay thế giám khảo và KHÔNG tự ý loại đội thi mù quáng. Nhiệm vụ của bạn:
@@ -131,22 +132,22 @@ ${submission.contentText ? submission.contentText : '(Xem file PDF đính kèm)'
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  if (req.method !== 'POST') {
-    res.status(405).json({
-      error: {
-        code: 'METHOD_NOT_ALLOWED',
-        message: 'Endpoint /api/evaluate-submission chỉ hỗ trợ phương thức POST.',
-        retryable: false,
-      },
-    });
-    return;
-  }
-
   try {
-    const result = await processEvaluateSubmission(req.body);
+    if (req.method !== 'POST') {
+      res.status(405).json({
+        error: {
+          code: 'METHOD_NOT_ALLOWED',
+          message: 'Endpoint /api/evaluate-submission chỉ hỗ trợ phương thức POST.',
+          retryable: false,
+        },
+      });
+      return;
+    }
+
+    const body = await parseJsonRequestBody(req);
+    const result = await processEvaluateSubmission(body);
     res.status(200).json(result);
   } catch (err) {
-    const apiErr = mapUnknownError(err);
-    res.status(apiErr.statusCode).json(apiErr.toResponse());
+    sendApiError(res, '/api/evaluate-submission', err);
   }
 }

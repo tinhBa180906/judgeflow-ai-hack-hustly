@@ -1,7 +1,7 @@
 # Project Status — JudgeFlow AI
 
 - **Last Updated:** 2026-12-18
-- **Current Phase:** `AG-05` (`T-08c` UI/PNG/Copy Polish `COMPLETED`; ready for final PNG re-check, GitHub push & Vercel production deployment)
+- **Current Phase:** `AG-06` (`T-08d` Vercel Node ESM `.js` imports fix, safe `req.body` parsing, Tab 1 full-width table & live URL `COMPLETED`; ready for `git push` & Vercel redeploy verification)
 
 ## 1. Verified Environment (`CONFIRMED`)
 - **OS:** Windows 11

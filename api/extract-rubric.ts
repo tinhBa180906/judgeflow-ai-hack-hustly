@@ -1,14 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import type { Part } from '@google/genai';
-import type { ExtractRubricResponse } from '../src/types/judgeflow.ts';
-import { AppApiError, generateStructuredJson, mapUnknownError } from './_lib/gemini.ts';
+import type { ExtractRubricResponse } from '../src/types/judgeflow.js';
+import { AppApiError, generateStructuredJson } from './_lib/gemini.js';
+import { parseJsonRequestBody, sendApiError } from './_lib/http.js';
 import {
   assertPdfSizeWithinLimit,
   competitionRubricSchema,
   extractRubricRequestSchema,
   geminiExtractRubricSchema,
   normalizeRubricWeights,
-} from './_lib/schemas.ts';
+} from './_lib/schemas.js';
 
 const SYSTEM_INSTRUCTION = `Bạn là chuyên gia thiết kế bộ tiêu chí chấm thi (Rubric Architect) cho hệ thống JudgeFlow AI.
 Nhiệm vụ của bạn là đọc thể lệ cuộc thi (PDF hoặc văn bản) và trích xuất chính xác:
@@ -73,22 +74,22 @@ export async function processExtractRubric(body: unknown): Promise<ExtractRubric
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
-  if (req.method !== 'POST') {
-    res.status(405).json({
-      error: {
-        code: 'METHOD_NOT_ALLOWED',
-        message: 'Endpoint /api/extract-rubric chỉ hỗ trợ phương thức POST.',
-        retryable: false,
-      },
-    });
-    return;
-  }
-
   try {
-    const result = await processExtractRubric(req.body);
+    if (req.method !== 'POST') {
+      res.status(405).json({
+        error: {
+          code: 'METHOD_NOT_ALLOWED',
+          message: 'Endpoint /api/extract-rubric chỉ hỗ trợ phương thức POST.',
+          retryable: false,
+        },
+      });
+      return;
+    }
+
+    const body = await parseJsonRequestBody(req);
+    const result = await processExtractRubric(body);
     res.status(200).json(result);
   } catch (err) {
-    const apiErr = mapUnknownError(err);
-    res.status(apiErr.statusCode).json(apiErr.toResponse());
+    sendApiError(res, '/api/extract-rubric', err);
   }
 }

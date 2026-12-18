@@ -1,6 +1,6 @@
 # JudgeFlow AI — Evidence-Anchored Judging Copilot
 
-> **Live Prototype:** `<update-after-vercel-deploy>`
+> **Live Prototype:** https://judgeflow-ai-hack-hustly.vercel.app
 > **Cuộc thi:** HACK@HUSTLY 2026 | **Hướng giải pháp:** Enhance & Expand hệ sinh thái **hustlyspace**
 
 **JudgeFlow AI** là trợ lý AI chấm thi theo nguyên tắc **Human-in-the-Loop** (AI không thay thế giám khảo và không tự ý loại đội thi mù quáng), giúp Ban Tổ Chức (BTC) tự động hóa khâu trích xuất rubric từ PDF đề bài, kiểm duyệt quy chế (Compliance Gate), trích dẫn bằng chứng nguyên văn theo từng tiêu chí rubric để giám khảo quyết định điểm cuối 1–5, và chuyển hóa kết quả chấm thành **Thẻ phản hồi năng lực xác thực (Student Verified Feedback Card xuất PNG)** cho 100% đội thi sinh viên.

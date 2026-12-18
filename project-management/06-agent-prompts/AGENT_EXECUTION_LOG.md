@@ -86,3 +86,12 @@
   - Widened Tab 1 (`BTCSetupPage.tsx`) `Tiêu chí` column (`w-[165px] min-w-[155px]`, auto-wrapping `textarea rows={2}`) and `Trọng số` (`w-[88px]`) to eliminate criterion name truncation.
   - Synced all `"Gemini 2.5 Flash"` UI/doc copy in `src/pages/*` and `README.md` to `"Gemini 3.5 Flash-Lite"` and logged `DEC-006` in `DECISION_LOG.md`.
   - Upgraded Tab 3 (`JudgingCopilotPage.tsx`) `!evaluation` banner to a prominent coral callout with an inline 1-click `"Chạy AI trích dẫn ngay"` button.
+
+### AG-06 | Task T-08d — Fix Vercel Production HTTP 500 on AI Routes, Tab 1 Table Overflow & README Live URL
+- **Date:** 2026-12-18
+- **Status:** `COMPLETED` (`CONFIRMED`)
+- **Summary:**
+  - Root-caused Vercel production HTTP 500 (`FUNCTION_INVOCATION_FAILED`) on AI endpoints: `"type": "module"` + `.ts` relative import specifiers in `api/*.ts` and `api/_lib/*.ts` caused `ERR_MODULE_NOT_FOUND` under Vercel Node ESM runtime (while `api/health.ts` succeeded because it had zero relative imports), plus cross-folder runtime import `../src/data/demoData.ts` in `api/generate-feedback.ts`.
+  - Converted all relative imports in `api/` to explicit `.js` extensions, extracted self-contained `api/_lib/catalog.ts`, added `api/_lib/http.ts` (`parseJsonRequestBody` supporting object/string/Buffer/stream + `sendApiError` top-level `try/catch` guard).
+  - Moved Tab 1 (`BTCSetupPage.tsx`) 6-criterion rubric table into a full-width section below the top row so `Mức 5 (Xuất sắc)` never clips on the right edge.
+  - Updated `README.md` with live URL `https://judgeflow-ai-hack-hustly.vercel.app`.
